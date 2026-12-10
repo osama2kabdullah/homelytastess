@@ -1,0 +1,18 @@
+{
+  "name": "homelytastess",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "html-react-parser": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "swiper": "^14.5.0",
+    "yet-another-react-lightbox": "^3.33.1"
+  }
+}

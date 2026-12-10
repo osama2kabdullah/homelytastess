@@ -433,7 +433,8 @@ img, video {
 
 .reel-frame {
     position: relative;
-    width: 100%;
+    width: min(100%, 360px, 42vh);
+    margin: 0 auto;
     aspect-ratio: 9 / 15;
     background: var(--bg-alt);
     overflow: hidden;
@@ -1309,5 +1310,74 @@ img, video {
 
     .support-item {
         font-size: 13px;
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(.thankyou-section) .header-inner {
+        gap: 8px;
+    }
+
+    body:has(.thankyou-section) .brand {
+        min-width: 0;
+        gap: 6px;
+        margin-bottom: 0;
+        font-size: 18px;
+    }
+
+    body:has(.thankyou-section) .logo {
+        height: 40px;
+        flex-shrink: 0;
+    }
+
+    body:has(.thankyou-section) .header-inner > .btn {
+        flex-shrink: 0;
+        min-height: 44px;
+        padding: 7px 9px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    body:has(.thankyou-section) .thankyou-section {
+        padding: 28px 0 42px;
+    }
+
+    body:has(.thankyou-section) .thankyou-card {
+        padding: 24px 14px;
+    }
+
+    body:has(.thankyou-section) .thankyou-card h1 {
+        font-size: 22px;
+        line-height: 1.35;
+    }
+
+    body:has(.thankyou-section) .order-receipt {
+        padding: 14px 12px;
+    }
+
+    body:has(.thankyou-section) .receipt-row {
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    body:has(.thankyou-section) .receipt-row > span {
+        flex: 0 0 40%;
+    }
+
+    body:has(.thankyou-section) .receipt-row > strong {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+        text-align: right;
+    }
+
+    body:has(.thankyou-section) .ty-actions {
+        flex-direction: column;
+    }
+
+    body:has(.thankyou-section) .ty-actions .btn {
+        width: 100%;
+        min-height: 44px;
     }
 }
