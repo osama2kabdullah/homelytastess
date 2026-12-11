@@ -1,3 +1,40 @@
+
+# AI Development Guidelines
+
+## Project
+Next.js e-commerce storefront using TypeScript, Tailwind CSS, and shadcn/ui.
+
+## Design Principles
+- Build a premium, modern e-commerce experience.
+- Mobile-first and fully responsive.
+- Prioritize conversion, usability, and accessibility.
+- Maintain consistent spacing, typography, colors, and border radii.
+- Avoid generic AI-generated website aesthetics.
+- Use clean layouts and intentional visual hierarchy.
+
+## Component Rules
+- Reuse existing components before creating new ones.
+- Use shadcn/ui for accessible UI primitives.
+- Store reusable storefront components in components/storefront.
+- Store layout components in components/layout.
+- Use Lucide icons.
+- Avoid unnecessary dependencies.
+- Keep components modular and maintainable.
+
+## Styling Rules
+- Use Tailwind CSS.
+- Follow docs/design-system.md.
+- Never introduce arbitrary colors when design tokens exist.
+- Maintain consistent responsive breakpoints.
+- Avoid unnecessary inline styles.
+
+## Documentation
+Before implementing a new UI pattern, check:
+- docs/design-system.md
+- docs/component-guidelines.md
+
+Update documentation when introducing new reusable patterns.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
