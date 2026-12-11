@@ -8,7 +8,6 @@
     "start": "next start"
   },
   "dependencies": {
-    "html-react-parser": "latest",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
