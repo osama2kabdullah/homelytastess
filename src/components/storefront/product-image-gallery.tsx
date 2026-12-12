@@ -9,6 +9,7 @@ import type { Swiper as SwiperInstance } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/thumbs";
+import { Button } from "@/components/ui/button";
 
 export interface ProductGalleryImage {
   src: string;
@@ -43,9 +44,10 @@ export function ProductImageGallery({ images, className }: ProductImageGalleryPr
       >
         {images.map((image, index) => (
           <SwiperSlide key={`${image.src}-${index}`}>
-            <button
+            <Button
               type="button"
-              className="relative block size-full cursor-zoom-in"
+              variant="ghost"
+              className="relative block size-full cursor-zoom-in h-auto rounded-none p-0"
               onClick={() => setLightboxOpen(true)}
               aria-label={`View image ${index + 1} full screen`}
             >
@@ -57,7 +59,7 @@ export function ProductImageGallery({ images, className }: ProductImageGalleryPr
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-contain"
               />
-            </button>
+            </Button>
           </SwiperSlide>
         ))}
       </Swiper>
@@ -77,12 +79,13 @@ export function ProductImageGallery({ images, className }: ProductImageGalleryPr
         >
           {images.map((image, index) => (
             <SwiperSlide key={`${image.src}-thumbnail-${index}`}>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
                 onClick={() => setActiveIndex(index)}
                 aria-label={`Show image ${index + 1}`}
                 aria-current={activeIndex === index ? "true" : undefined}
-                className={`relative block aspect-square w-full overflow-hidden rounded-md border bg-muted ${
+                className={`relative block aspect-square h-auto w-full rounded-md border p-0 ${
                   activeIndex === index ? "border-foreground" : "border-border"
                 }`}
               >
@@ -93,7 +96,7 @@ export function ProductImageGallery({ images, className }: ProductImageGalleryPr
                   sizes="(max-width: 640px) 25vw, 96px"
                   className="object-cover"
                 />
-              </button>
+              </Button>
             </SwiperSlide>
           ))}
         </Swiper>
