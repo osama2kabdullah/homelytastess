@@ -83,7 +83,7 @@ export function StorefrontHero() {
 					{/* Mobile-Friendly Action Buttons */}
 					<div className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:items-center sm:gap-3">
 						<Button
-							render={<Link href="#all-products" />}
+							render={<Link href="/products/all" />}
 							nativeButton={false}
 							size="lg"
 							className="h-11 w-full rounded-[8px] px-6 text-[15px] font-semibold sm:w-auto"

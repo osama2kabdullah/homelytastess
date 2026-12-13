@@ -11,6 +11,8 @@ export interface ProcessVideo {
   videoUrl: string;
 };
 
+export type ProductCategory = "gur" | "achar" | "semai" | "noodles" | "kumro-bori";
+
 export interface Product {
   id: string;
   slug: string;

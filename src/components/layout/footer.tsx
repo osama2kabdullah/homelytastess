@@ -12,7 +12,7 @@ import { Separator } from "@/components/ui/separator";
 
 const QUICK_LINKS = [
   { label: "শীতের খাঁটি গুড়", href: "/#winter-gur" },
-  { label: "সকল পণ্য", href: "/#all-products" },
+  { label: "সকল পণ্য", href: "/products/all" },
   { label: "কাজের রিল ভিডিও", href: "/#our-process" },
   { label: "ক্রেতাদের রিভিউ", href: "/#reviews" },
 ];
