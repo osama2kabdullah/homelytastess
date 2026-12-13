@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -14,7 +14,7 @@ import {
   Truck,
   User,
 } from "lucide-react";
-import { ALL_PRODUCTS } from "@/data/products";
+import { getDirectCheckoutItem, placeOrderAction } from "./actions";
 import { CartItem, CompletedOrder, useCart } from "@/context/cart-context";
 import { formatBDT, toBanglaDigits } from "@/lib/format";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -57,29 +57,45 @@ function CheckoutContent() {
   const searchParams = useSearchParams();
   const { items, isHydrated, clearCart, saveCompletedOrder } = useCart();
 
-  // Support direct "Order Now" via ?product=slug&qty=1 as well as standard cart
   const directSlug = searchParams.get("product");
   const directQty = Math.max(1, Number(searchParams.get("qty") ?? "1") || 1);
 
+  const [directItem, setDirectItem] = useState<CartItem | null>(null);
+  const [loadingDirect, setLoadingDirect] = useState<boolean>(
+    Boolean(directSlug)
+  );
+
+  useEffect(() => {
+    let active = true;
+    if (!directSlug) {
+      setDirectItem(null);
+      setLoadingDirect(false);
+      return;
+    }
+
+    setLoadingDirect(true);
+    getDirectCheckoutItem(directSlug, directQty)
+      .then((item) => {
+        if (active) setDirectItem(item);
+      })
+      .catch(() => {
+        if (active) setDirectItem(null);
+      })
+      .finally(() => {
+        if (active) setLoadingDirect(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [directSlug, directQty]);
+
   const checkoutItems: CartItem[] = useMemo(() => {
     if (directSlug) {
-      const found = ALL_PRODUCTS.find((p) => p.slug === directSlug);
-      if (found) {
-        return [
-          {
-            productId: found.id,
-            slug: found.slug,
-            name: found.name,
-            price: found.price,
-            unit: found.unit,
-            image: found.image,
-            quantity: directQty,
-          },
-        ];
-      }
+      return directItem ? [directItem] : [];
     }
     return items;
-  }, [directSlug, directQty, items]);
+  }, [directSlug, directItem, items]);
 
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
@@ -106,9 +122,14 @@ function CheckoutContent() {
   const deliveryCharge = DELIVERY_RATES[deliveryZone].fee;
   const grandTotal = subtotal + deliveryCharge;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      setError("আপনার ইন্টারনেট সংযোগ বিচ্ছিন্ন। সংযোগ চালু করে আবার চেষ্টা করুন।");
+      return;
+    }
 
     const trimmedName = customerName.trim();
     const cleanedPhone = normalizeBanglaDigitsToEnglish(phone).replace(
@@ -139,34 +160,48 @@ function CheckoutContent() {
 
     setSubmitting(true);
 
-    const randomCode = Math.floor(1000 + Math.random() * 9000);
-    const order: CompletedOrder = {
-      orderId: `GS-${randomCode}`,
-      createdAt: new Date().toISOString(),
-      customerName: trimmedName,
-      phone: cleanedPhone,
-      deliveryZone,
-      address: trimmedAddress,
-      note: note.trim() || undefined,
-      items: checkoutItems,
-      subtotal,
-      deliveryCharge,
-      total: grandTotal,
-      paymentMethod: "cod",
-    };
+    try {
+      const result = await placeOrderAction({
+        customerName: trimmedName,
+        phone: cleanedPhone,
+        deliveryZone,
+        address: trimmedAddress,
+        note: note.trim() || undefined,
+        items: checkoutItems,
+      });
 
-    saveCompletedOrder(order);
+      const order: CompletedOrder = {
+        orderId: result.orderId,
+        createdAt: result.createdAt,
+        customerName: trimmedName,
+        phone: cleanedPhone,
+        deliveryZone,
+        address: trimmedAddress,
+        note: note.trim() || undefined,
+        items: checkoutItems,
+        subtotal: result.subtotal,
+        deliveryCharge: result.deliveryCharge,
+        total: result.total,
+        paymentMethod: "cod",
+      };
 
-    if (!directSlug) {
-      clearCart();
+      saveCompletedOrder(order);
+
+      if (!directSlug) {
+        clearCart();
+      }
+
+      setConfirmedOrder(order);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      // Only reached if client network drops mid-request
+      setError("ইন্টারনেট সংযোগে সমস্যা হয়েছে। সংযোগ যাচাই করে আবার চাপুন।");
+    } finally {
+      setSubmitting(false);
     }
-
-    setConfirmedOrder(order);
-    setSubmitting(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  if (!isHydrated && !directSlug) {
+  if ((!isHydrated && !directSlug) || (directSlug && loadingDirect)) {
     return (
       <main className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-10">
         <div className="h-8 w-48 animate-pulse rounded bg-muted" />
@@ -175,13 +210,12 @@ function CheckoutContent() {
     );
   }
 
-  // Toggle View 1: Order Confirmation Section on Same Page
   if (confirmedOrder) {
     return (
       <main className="mx-auto max-w-[760px] px-4 py-6 sm:px-6 sm:py-12">
         <Card className="rounded-[12px] p-4 sm:p-6">
           <CardHeader className="items-center px-0 pt-1 text-center">
-            <div className="mb-2 mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
+            <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
               <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
             </div>
 
@@ -209,7 +243,6 @@ function CheckoutContent() {
           <CardContent className="space-y-6 px-0 pb-1">
             <Separator />
 
-            {/* Customer & Delivery Summary */}
             <div className="grid grid-cols-1 gap-4 rounded-[10px] border border-border bg-muted/30 p-4 text-sm sm:grid-cols-2">
               <div className="space-y-0.5">
                 <p className="text-xs text-muted-foreground sm:text-sm">
@@ -231,7 +264,7 @@ function CheckoutContent() {
                 <p className="text-xs text-muted-foreground sm:text-sm">
                   ডেলিভারি ঠিকানা
                 </p>
-                <p className="leading-relaxed font-semibold text-foreground">
+                <p className="font-semibold leading-relaxed text-foreground">
                   {confirmedOrder.address}
                 </p>
               </div>
@@ -240,14 +273,13 @@ function CheckoutContent() {
                   <p className="text-xs text-muted-foreground sm:text-sm">
                     বিশেষ নির্দেশনা
                   </p>
-                  <p className="leading-relaxed font-medium text-foreground">
+                  <p className="font-medium leading-relaxed text-foreground">
                     {confirmedOrder.note}
                   </p>
                 </div>
               )}
             </div>
 
-            {/* Itemized Receipt */}
             <div className="space-y-3">
               <h2 className="text-base font-bold text-foreground">
                 অর্ডার বিবরণ
@@ -295,8 +327,13 @@ function CheckoutContent() {
             </div>
 
             <div className="flex justify-center pt-2">
-              <Button size="lg" className="h-11 w-full rounded-[8px] px-6 text-sm font-semibold sm:w-auto">
-                <Link href="/products/all">আরও পণ্য দেখুন</Link>
+              <Button
+                nativeButton={false}
+                render={<Link href="/products/all" />}
+                size="lg"
+                className="h-11 w-full rounded-[8px] px-6 text-sm font-semibold sm:w-auto"
+              >
+                আরও পণ্য দেখুন
               </Button>
             </div>
           </CardContent>
@@ -305,7 +342,6 @@ function CheckoutContent() {
     );
   }
 
-  // Empty Checkout State
   if (checkoutItems.length === 0) {
     return (
       <main className="mx-auto max-w-[1320px] px-4 py-14 text-center sm:px-6">
@@ -315,29 +351,32 @@ function CheckoutContent() {
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           আগে আপনার পছন্দের পণ্যটি ব্যাগে যোগ করুন।
         </p>
-        <Button size="lg" className="mt-6 h-11 rounded-[8px] px-6 text-sm font-semibold">
-          <Link href="/products/all">পণ্য দেখুন</Link>
+        <Button
+          nativeButton={false}
+          render={<Link href="/products/all" />}
+          size="lg"
+          className="mt-6 h-11 rounded-[8px] px-6 text-sm font-semibold"
+        >
+          পণ্য দেখুন
         </Button>
       </main>
     );
   }
 
-  // Toggle View 2: Checkout Form Section
   return (
     <main className="mx-auto max-w-[1320px] px-4 py-6 pb-28 sm:px-6 sm:py-10 lg:pb-12">
       <div className="mb-4 sm:mb-5">
         <Button
+          nativeButton={false}
+          render={
+            <Link href={directSlug ? `/products/${directSlug}` : "/cart"} />
+          }
           variant="ghost"
           size="sm"
           className="h-10 gap-2 rounded-[8px] px-2.5 text-sm font-medium text-muted-foreground hover:text-foreground"
         >
-          <Link
-            className="flex items-center gap-2"
-            href={directSlug ? `/products/${directSlug}` : "/cart"}
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>{directSlug ? "পণ্যে ফিরে যান" : "ব্যাগে ফিরে যান"}</span>
-          </Link>
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>{directSlug ? "পণ্যে ফিরে যান" : "ব্যাগে ফিরে যান"}</span>
         </Button>
       </div>
 
@@ -355,7 +394,6 @@ function CheckoutContent() {
         noValidate
         className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8"
       >
-        {/* Left: Customer Delivery Information */}
         <Card className="rounded-[12px] lg:col-span-7">
           <CardHeader className="px-4 pt-5 pb-3 sm:px-6 sm:pt-6">
             <CardTitle className="text-base font-bold sm:text-lg">
@@ -367,13 +405,12 @@ function CheckoutContent() {
             {error && (
               <Alert variant="destructive" className="rounded-[8px] p-3.5">
                 <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <AlertDescription className="text-sm leading-snug font-medium">
+                <AlertDescription className="text-sm font-medium leading-snug">
                   {error}
                 </AlertDescription>
               </Alert>
             )}
 
-            {/* Customer Name */}
             <div className="space-y-2">
               <Label
                 htmlFor="customerName"
@@ -393,7 +430,6 @@ function CheckoutContent() {
               />
             </div>
 
-            {/* Mobile Number */}
             <div className="space-y-2">
               <Label
                 htmlFor="customerPhone"
@@ -414,7 +450,6 @@ function CheckoutContent() {
               />
             </div>
 
-            {/* Delivery Area */}
             <div className="space-y-2.5">
               <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                 <Truck className="h-4 w-4 text-muted-foreground" />
@@ -436,7 +471,7 @@ function CheckoutContent() {
                           : "border-border bg-background hover:bg-muted/30"
                       }`}
                     >
-                      <span className="text-sm leading-snug font-medium text-foreground">
+                      <span className="text-sm font-medium leading-snug text-foreground">
                         {info.label}
                       </span>
                       <span className="shrink-0 text-sm font-bold tabular-nums text-foreground">
@@ -448,7 +483,6 @@ function CheckoutContent() {
               </div>
             </div>
 
-            {/* Full Address */}
             <div className="space-y-2">
               <Label
                 htmlFor="customerAddress"
@@ -469,7 +503,6 @@ function CheckoutContent() {
               />
             </div>
 
-            {/* Optional Note */}
             <div className="space-y-2">
               <Label
                 htmlFor="orderNote"
@@ -489,7 +522,6 @@ function CheckoutContent() {
           </CardContent>
         </Card>
 
-        {/* Right: Order Summary & COD Confirm */}
         <aside className="lg:sticky lg:top-20 lg:col-span-5">
           <Card className="rounded-[12px] bg-muted/30">
             <CardHeader className="px-4 pt-5 pb-3 sm:px-6 sm:pt-6">
@@ -561,7 +593,6 @@ function CheckoutContent() {
                 </span>
               </div>
 
-              {/* Payment Method Badge */}
               <div className="flex items-center gap-3 rounded-[10px] border border-border bg-background px-4 py-3 text-sm leading-snug text-foreground">
                 <ShieldCheck
                   className="h-5 w-5 shrink-0 text-emerald-600"
@@ -578,7 +609,10 @@ function CheckoutContent() {
                 disabled={submitting}
                 className="h-12 w-full rounded-[8px] px-4 text-base font-semibold"
               >
-                <CheckCircle2 className="mr-1.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <CheckCircle2
+                  className="mr-1.5 h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>
                   {submitting
                     ? "অর্ডার কনফার্ম হচ্ছে..."

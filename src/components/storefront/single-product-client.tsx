@@ -15,16 +15,7 @@ import { ProductReviews } from "@/components/storefront/product-reviews";
 import Lightbox, { type Slide } from "yet-another-react-lightbox";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "yet-another-react-lightbox/styles.css";
-import {
-  ArrowLeft,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Minus,
-  Plus,
-  ShoppingBag,
-  Zap,
-} from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Minus, Plus, ShoppingBag, Zap } from "lucide-react";
 import { ProcessVideo, Product } from "@/types/storefront";
 import { useCart } from "@/context/cart-context";
 import { formatBDT, toBanglaDigits } from "@/lib/format";
@@ -33,12 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { ProductPrice } from "./product-price";
 import { ReelVideoCard } from "@/components/shared/reel-video-card";
-import {
-  WHATSAPP_NUMBER_DISPLAY,
-  WHATSAPP_NUMBER_INTL,
-  WhatsAppLogoIcon,
-  WhatsAppNumberText,
-} from "@/components/shared/whatsapp-button-content";
+import { WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_INTL, WhatsAppLogoIcon, WhatsAppNumberText } from "@/components/shared/whatsapp-button-content";
 
 interface SingleProductClientProps {
   product: Product & {

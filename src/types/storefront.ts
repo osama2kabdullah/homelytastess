@@ -15,7 +15,8 @@ export type ProductBadgeType =
 
 export interface ProductVideoItem {
   id: string;
-  youtubeId: string;
+  facebookUrl: string;
+  thumbnail: string;
 }
 
 export interface Product {
@@ -28,7 +29,7 @@ export interface Product {
   unit: string;
   image: string;
   gallery?: string[];
-  youtubeVideos?: ProductVideoItem[];
+  facebookVideos?: ProductVideoItem[];
   inStock: boolean;
   category: ProductCategory;
   shortNote?: string;

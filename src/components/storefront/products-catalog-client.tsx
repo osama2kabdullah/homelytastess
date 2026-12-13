@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Product, ProductCategory } from "@/types/storefront";
-import { CATEGORY_FILTERS, getProductsByCategory } from "@/data/products";
+import { CATEGORY_FILTERS } from "@/data/products";
 import { toBanglaDigits } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { ProductGrid } from "./product-grid";
@@ -14,7 +14,9 @@ const VALID_CATEGORIES = new Set<string>(
   CATEGORY_FILTERS.map((c) => c.value)
 );
 
-function parseCategory(value: string | null | undefined): "all" | ProductCategory {
+function parseCategory(
+  value: string | null | undefined
+): "all" | ProductCategory {
   if (value && VALID_CATEGORIES.has(value)) {
     return value as "all" | ProductCategory;
   }
@@ -28,7 +30,7 @@ interface ProductsCatalogClientProps {
 
 export function ProductsCatalogClient({
   initialCategory = "all",
-  products,
+  products = [],
 }: ProductsCatalogClientProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -53,12 +55,9 @@ export function ProductsCatalogClient({
   }, [urlCategory, initialCategory]);
 
   const filteredProducts = useMemo(() => {
-    if (products) {
-      return selectedCategory === "all"
-        ? products
-        : products.filter((p) => p.category === selectedCategory);
-    }
-    return getProductsByCategory(selectedCategory);
+    const safeProducts = Array.isArray(products) ? products : [];
+    if (selectedCategory === "all") return safeProducts;
+    return safeProducts.filter((p) => p.category === selectedCategory);
   }, [products, selectedCategory]);
 
   const totalPages = Math.max(
@@ -76,7 +75,6 @@ export function ProductsCatalogClient({
     setSelectedCategory(category);
     setCurrentPage(1);
 
-    // If on /products/[category] route, navigate to that route; otherwise update ?category= query
     if (pathname?.startsWith("/products/") && pathname !== "/products/all") {
       router.push(category === "all" ? "/products/all" : `/products/${category}`);
       return;
@@ -136,7 +134,7 @@ export function ProductsCatalogClient({
       {paginatedProducts.length > 0 ? (
         <ProductGrid products={paginatedProducts} />
       ) : (
-        <div className="rounded-lg border border-border bg-muted/40 p-8 text-center text-sm text-muted-foreground">
+        <div className="p-8 text-center text-sm text-muted-foreground">
           এই ক্যাটাগরিতে বর্তমানে কোনো পণ্য নেই।
         </div>
       )}
@@ -186,7 +184,7 @@ export function ProductsCatalogClient({
             onClick={() => handlePageChange(safePage + 1)}
             className="h-9 rounded-[8px] px-3 text-xs sm:text-sm"
           >
-            <span>পরের</span>
+            <span>পরে</span>
             <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
           </Button>
         </nav>
