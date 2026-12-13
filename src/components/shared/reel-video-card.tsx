@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
-
+import { getFacebookEmbedUrl } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { ProcessVideo } from "@/types/storefront";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -32,65 +31,42 @@ export function ReelVideoCard({
   sizes = "(max-width: 640px) 220px, 25vw",
   className,
 }: ReelVideoCardProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const activeKey = playbackKey ?? video.id;
+  const embedSrc = useMemo(
+    () => getFacebookEmbedUrl(video.facebookUrl),
+    [video.facebookUrl]
+  );
 
   useEffect(() => {
-    const handleOtherVideoPlay = (event: Event) => {
-      const { key } = (event as CustomEvent<{ key: string }>).detail;
+    if (!isPlaying) return;
 
-      if (key !== activeKey) {
-        videoRef.current?.pause();
-      }
-    };
-
-    window.addEventListener(REEL_VIDEO_PLAY_EVENT, handleOtherVideoPlay);
-    return () => window.removeEventListener(REEL_VIDEO_PLAY_EVENT, handleOtherVideoPlay);
-  }, [activeKey]);
-
-  useEffect(() => {
-    if (!isPlaying) {
-      videoRef.current?.pause();
-    }
-  }, [isPlaying]);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    return () => video?.pause();
-  }, []);
-
-  const activateVideo = () => {
     window.dispatchEvent(
       new CustomEvent<{ key: string }>(REEL_VIDEO_PLAY_EVENT, {
         detail: { key: activeKey },
       })
     );
-  };
 
-  const deactivateVideo = () => {
-    window.dispatchEvent(
-      new CustomEvent<{ key: string }>(REEL_VIDEO_STOP_EVENT, {
-        detail: { key: activeKey },
-      })
-    );
-  };
+    return () => {
+      window.dispatchEvent(
+        new CustomEvent<{ key: string }>(REEL_VIDEO_STOP_EVENT, {
+          detail: { key: activeKey },
+        })
+      );
+    };
+  }, [isPlaying, activeKey]);
 
   return (
-    <Card size="sm" className={cn("gap-0 rounded-lg py-0", className)}>
-      <CardContent className="relative aspect-[9/16] w-full p-0 bg-neutral-900">
-        {isPlaying ? (
-          <video
-            ref={videoRef}
-            src={video.videoUrl}
-            poster={video.thumbnail}
-            controls
-            autoPlay
-            onPlay={activateVideo}
-            onPause={deactivateVideo}
-            onEnded={deactivateVideo}
-            playsInline
-            preload="none"
-            className="h-full w-full object-cover"
+    <Card size="sm" className={cn("gap-0 overflow-hidden rounded-lg py-0", className)}>
+      <CardContent className="relative aspect-[9/16] w-full bg-neutral-900 p-0">
+        {isPlaying && embedSrc ? (
+          <iframe
+            src={embedSrc}
+            title="Facebook Reel"
+            scrolling="no"
+            frameBorder={0}
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowFullScreen
+            className="h-full w-full border-0"
           />
         ) : (
           <Button
@@ -113,13 +89,6 @@ export function ReelVideoCard({
                 <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
               </span>
             </span>
-
-            <Badge
-              variant="secondary"
-              className="absolute right-2.5 bottom-2.5 border-transparent bg-black/75 text-white tabular-nums"
-            >
-              {video.duration}
-            </Badge>
           </Button>
         )}
       </CardContent>

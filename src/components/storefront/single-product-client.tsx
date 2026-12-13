@@ -23,16 +23,16 @@ import {
   Minus,
   Plus,
   ShoppingBag,
-  Play,
   Zap,
 } from "lucide-react";
-import { Product } from "@/types/storefront";
+import { ProcessVideo, Product } from "@/types/storefront";
 import { useCart } from "@/context/cart-context";
 import { formatBDT, toBanglaDigits } from "@/lib/format";
+import { getFacebookEmbedUrl } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { ProductPrice } from "./product-price";
+import { ReelVideoCard } from "@/components/shared/reel-video-card";
 import {
   WHATSAPP_NUMBER_DISPLAY,
   WHATSAPP_NUMBER_INTL,
@@ -40,15 +40,10 @@ import {
   WhatsAppNumberText,
 } from "@/components/shared/whatsapp-button-content";
 
-interface ProductVideoItem {
-  id: string;
-  youtubeId: string;
-}
-
 interface SingleProductClientProps {
   product: Product & {
     gallery?: string[];
-    youtubeVideos?: ProductVideoItem[];
+    facebookVideos?: ProcessVideo[];
     reviews?: string[];
   };
 }
@@ -63,107 +58,10 @@ type MobileMediaItem =
   | {
       kind: "video";
       key: string;
-      video: ProductVideoItem;
-      videoId: string;
+      video: ProcessVideo;
       thumbSrc: string;
       slideIndex: number;
     };
-
-function extractYouTubeId(input: string): string {
-  const trimmed = input.trim();
-  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
-
-  const patterns = [
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
-  ];
-  for (const pattern of patterns) {
-    const match = trimmed.match(pattern);
-    if (match?.[1]) return match[1];
-  }
-  return trimmed;
-}
-
-function YouTubeEmbedCard({
-  video,
-  fallbackThumb,
-  productName,
-  compact = false,
-  onOpenPopup,
-}: {
-  video: ProductVideoItem;
-  fallbackThumb: string;
-  productName: string;
-  compact?: boolean;
-  onOpenPopup?: () => void;
-}) {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const videoId = useMemo(
-    () => extractYouTubeId(video.youtubeId),
-    [video.youtubeId]
-  );
-  const thumbSrc = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-
-  const handleTrigger = () => {
-    if (onOpenPopup) {
-      onOpenPopup();
-    } else {
-      setIsPlaying(true);
-    }
-  };
-
-  return (
-    <Card className="h-full overflow-hidden border-border bg-card p-0">
-      <div
-        className={
-          compact
-            ? "relative h-full w-full bg-muted"
-            : "relative aspect-video w-full bg-muted"
-        }
-      >
-        {!onOpenPopup && isPlaying ? (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            className="h-full w-full border-0"
-          />
-        ) : (
-          <button
-            type="button"
-            onClick={handleTrigger}
-            aria-label={`${productName} ভিডিও প্লে করুন`}
-            className="group relative flex h-full w-full items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Image
-              src={thumbSrc}
-              alt={`${productName} ভিডিও থাম্বনেইল`}
-              fill
-              sizes={compact ? "50vw" : "(max-width: 1023px) 100vw, 50vw"}
-              className="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
-              onError={(e) => {
-                const target = e.currentTarget;
-                if (target.src !== fallbackThumb) {
-                  target.src = fallbackThumb;
-                }
-              }}
-            />
-            <span className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/35" />
-            <span
-              className={`relative z-10 flex items-center justify-center rounded-full bg-background/95 text-foreground shadow-md transition-transform group-hover:scale-105 ${
-                compact ? "h-10 w-10" : "h-12 w-12"
-              }`}
-            >
-              <Play
-                className={`ml-0.5 fill-current ${compact ? "h-4 w-4" : "h-5 w-5"}`}
-                aria-hidden="true"
-              />
-            </span>
-          </button>
-        )}
-      </div>
-    </Card>
-  );
-}
 
 export function SingleProductClient({ product }: SingleProductClientProps) {
   const router = useRouter();
@@ -172,6 +70,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
   const [addedToBag, setAddedToBag] = useState<boolean>(false);
   const [desktopIndex, setDesktopIndex] = useState<number>(0);
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
+  const [playingVideoId, setPlayingVideoId] = useState<string | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
   const [lightboxIndex, setLightboxIndex] = useState<number>(0);
   const addedTimerRef = useRef<number | null>(null);
@@ -194,8 +93,8 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
   }, [product.gallery, product.image]);
 
   const videos = useMemo(
-    () => product.youtubeVideos ?? [],
-    [product.youtubeVideos]
+    () => product.facebookVideos ?? [],
+    [product.facebookVideos]
   );
 
   const imageSlides = useMemo<CustomLightboxSlide[]>(
@@ -216,20 +115,16 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
         alt: `${product.name} ছবি ${idx + 1}`,
         slideIndex: idx,
       })),
-      ...videos.map((video, idx) => {
-        const videoId = extractYouTubeId(video.youtubeId);
-        return {
-          kind: "video" as const,
-          key: `vid-${video.id}`,
-          video,
-          videoId,
-          thumbSrc: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
-          slideIndex: images.length + idx,
-        };
-      }),
+      ...videos.map((video, idx) => ({
+        kind: "video" as const,
+        key: `vid-${video.id}`,
+        video,
+        thumbSrc: video.thumbnail || product.image,
+        slideIndex: images.length + idx,
+      })),
     ];
     return combined.slice(0, 4);
-  }, [images, videos, product.name]);
+  }, [images, videos, product.name, product.image]);
 
   const lightboxSlides = useMemo<CustomLightboxSlide[]>(() => {
     const videoSlides: CustomLightboxSlide[] = mobileMediaItems
@@ -240,7 +135,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
       .map((item) => ({
         src: item.thumbSrc,
         isVideo: true,
-        embedUrl: `https://www.youtube-nocookie.com/embed/${item.videoId}?autoplay=1&rel=0`,
+        embedUrl: getFacebookEmbedUrl(item.video.facebookUrl),
       }));
 
     return [...imageSlides, ...videoSlides];
@@ -303,7 +198,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-10">
         {/* Media Column: Mobile 2x2 Grid (Images + Videos, max 4) -> Lightbox; Desktop Left Thumbs (xl+) / Bottom Thumbs (lg) */}
         <div className="lg:col-span-6">
-          {/* Mobile View (< 1024px): 2 per row, up to 4 items total including embedded videos */}
+          {/* Mobile View (< 1024px): 2 per row, up to 4 items total including Facebook Reels */}
           <div className="grid grid-cols-2 gap-2.5 lg:hidden">
             {mobileMediaItems.map((item, idx) =>
               item.kind === "image" ? (
@@ -324,18 +219,16 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
                   />
                 </button>
               ) : (
-                <div
+                <ReelVideoCard
                   key={item.key}
-                  className="aspect-square w-full overflow-hidden rounded-[8px]"
-                >
-                  <YouTubeEmbedCard
-                    video={item.video}
-                    fallbackThumb={product.image}
-                    productName={product.name}
-                    compact
-                    onOpenPopup={() => openMediaInLightbox(item.slideIndex)}
-                  />
-                </div>
+                  video={item.video}
+                  isPlaying={playingVideoId === item.video.id}
+                  onPlay={(vid) =>
+                    setPlayingVideoId((prev) => (prev === vid.id ? null : vid.id))
+                  }
+                  sizes="50vw"
+                  className="h-full w-full"
+                />
               )
             )}
           </div>
@@ -462,7 +355,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
           </div>
         </div>
 
-        {/* High-Conversion Purchase Box + Description + Embedded YouTube Videos Below */}
+        {/* High-Conversion Purchase Box + Description + Embedded Facebook Videos Below */}
         <div className="space-y-5 lg:col-span-6">
           <div className="space-y-2">
             <h1 className="text-2xl font-bold leading-snug text-foreground sm:text-3xl">
@@ -610,7 +503,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
             </li>
           </ul>
 
-          {/* Embedded YouTube Videos Below Buy Buttons (Desktop only) */}
+          {/* Embedded Facebook Videos Below Buy Buttons (Desktop only) */}
           {videos.length > 0 && (
             <div className="hidden space-y-3 pt-2 lg:block">
               <h2 className="text-sm font-bold text-foreground sm:text-base">
@@ -618,11 +511,14 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
               </h2>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {videos.map((video) => (
-                  <YouTubeEmbedCard
+                  <ReelVideoCard
                     key={video.id}
                     video={video}
-                    fallbackThumb={product.image}
-                    productName={product.name}
+                    isPlaying={playingVideoId === video.id}
+                    onPlay={(vid) =>
+                      setPlayingVideoId((prev) => (prev === vid.id ? null : vid.id))
+                    }
+                    sizes="(max-width: 1023px) 100vw, 25vw"
                   />
                 ))}
               </div>
@@ -636,7 +532,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
         productName={product.name}
       />
 
-      {/* Lightbox Slider with Zoom for Images & YouTube Embeds */}
+      {/* Lightbox Slider with Zoom for Images & Facebook Embeds */}
       <Lightbox
         open={lightboxOpen}
         close={() => setLightboxOpen(false)}
@@ -654,11 +550,13 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
             if (customSlide.isVideo && customSlide.embedUrl) {
               return (
                 <div className="flex h-full w-full items-center justify-center px-3">
-                  <div className="aspect-video w-full max-w-3xl overflow-hidden rounded-[10px] bg-black shadow-lg">
+                  <div className="aspect-[9/16] max-h-[82vh] w-full max-w-[420px] overflow-hidden rounded-[10px] bg-black shadow-lg">
                     <iframe
                       src={customSlide.embedUrl}
                       title={`${product.name} ভিডিও`}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      scrolling="no"
+                      frameBorder={0}
+                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                       allowFullScreen
                       className="h-full w-full border-0"
                     />

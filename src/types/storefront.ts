@@ -1,8 +1,7 @@
 export interface ProcessVideo {
   id: string;
-  duration: string;
   thumbnail: string;
-  videoUrl: string;
+  facebookUrl: string;
 }
 
 export type ProductCategory = "gur" | "achar" | "semai" | "noodles" | "kumro-bori";

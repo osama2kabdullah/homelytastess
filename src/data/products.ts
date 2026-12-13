@@ -14,14 +14,16 @@ export const GUR_PRODUCTS: Product[] = [
       "/images/badam-gur.jpg",
       "/images/danadar.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "foil-gur-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-1.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-1.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000001",
       },
       {
         id: "foil-gur-vid-2",
-        youtubeId: "/videos/vid-1.mp4",
+        thumbnail: "/images/thumb-vid-1.png",
+        facebookUrl: "https://www.facebook.com/reel/123456789012345",
       },
     ],
     reviews: [
@@ -57,10 +59,11 @@ export const GUR_PRODUCTS: Product[] = [
       "/images/jholagur-catagory.jpg",
       "/images/hero-gur.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "chocolate-gur-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-3.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-3.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000003",
       },
     ],
     reviews: [
@@ -93,10 +96,11 @@ export const GUR_PRODUCTS: Product[] = [
       "/images/golkhuri-gur.jpg",
       "/images/patali-catagory.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "badam-mosla-gur-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-5.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-5.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000005",
       },
     ],
     reviews: [
@@ -127,10 +131,11 @@ export const GUR_PRODUCTS: Product[] = [
       "/images/patali-catagory.jpg",
       "/images/danadar.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "gol-khuri-gur-vid-1",
-        youtubeId: "/videos/vid-2.mp4",
+        thumbnail: "/images/thumb-vid-2.png",
+        facebookUrl: "https://www.facebook.com/reel/234567890123456",
       },
     ],
     reviews: [
@@ -162,10 +167,11 @@ export const GUR_PRODUCTS: Product[] = [
       "/images/danadar.jpg",
       "/images/hero-gur.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "jhola-gur-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-7.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-7.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000007",
       },
     ],
     reviews: [
@@ -196,10 +202,11 @@ export const GUR_PRODUCTS: Product[] = [
       "/images/jholagur-catagory.jpg",
       "/images/golkhuri-gur.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "dana-gur-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-9.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-9.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000009",
       },
     ],
     reviews: [
@@ -233,14 +240,16 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       "/images/amsotto.jpg",
       "/images/achar-catagory.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "amer-achar-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-11.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-11.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000011",
       },
       {
         id: "amer-achar-vid-2",
-        youtubeId: "/videos/vid-3.mp4",
+        thumbnail: "/images/thumb-vid-3.png",
+        facebookUrl: "https://www.facebook.com/reel/345678901234567",
       },
     ],
     reviews: [
@@ -272,10 +281,11 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       "/images/amer-achar.jpg",
       "/images/achar-catagory.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "amsotto-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-13.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-13.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000013",
       },
     ],
     reviews: [
@@ -305,10 +315,11 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       "/images/jolpai-achar.jpg",
       "/images/chaltar-achar.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "rosuner-achar-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-15.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-15.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000015",
       },
     ],
     reviews: [
@@ -338,10 +349,11 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       "/images/hero-achar.jpg",
       "/images/amer-achar.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "gorur-mangser-achar-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-17.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-17.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000017",
       },
     ],
     reviews: [
@@ -370,10 +382,11 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       "/images/jolpai-achar.jpg",
       "/images/chaltar-achar.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "tetuler-achar-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-19.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-19.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000019",
       },
     ],
     reviews: [
@@ -401,10 +414,11 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       "/images/chaltar-achar.jpg",
       "/images/tetuler-achar.png",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "jolpai-achar-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-21.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-21.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000021",
       },
     ],
     reviews: [
@@ -433,10 +447,11 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       "/images/jolpai-achar.jpg",
       "/images/amer-achar.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "chaltar-achar-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-2.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-2.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000002",
       },
     ],
     reviews: [
@@ -464,10 +479,11 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       "/images/hate-kata-semai.jpg",
       "/images/noodles.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "hate-kata-semai-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-4.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-4.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000004",
       },
     ],
     reviews: [
@@ -491,10 +507,11 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       "/images/alur-chips.jpg",
       "/images/hate-kata-semai.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "homemade-noodles-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-6.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-6.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000006",
       },
     ],
     reviews: [
@@ -522,10 +539,11 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       "/images/hero-kumrabori.jpg",
       "/images/alur-chips.jpg",
     ],
-    youtubeVideos: [
+    facebookVideos: [
       {
         id: "kumro-bori-vid-1",
-        youtubeId: "/videos/gallery-reels/reel-8.mp4",
+        thumbnail: "/videos/gallery-reels/thumbnails/reel-8.jpg",
+        facebookUrl: "https://www.facebook.com/reel/100000000000008",
       },
     ],
     reviews: [

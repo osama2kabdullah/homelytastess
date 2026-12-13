@@ -7,21 +7,18 @@ import { useReelVideoPlayer } from "@/hooks/use-reel-video-player";
 const GUR_PROCESS_VIDEOS: ProcessVideo[] = [
   {
     id: "sap-collection",
-    duration: "০:২২",
     thumbnail: "/images/thumb-vid-1.png",
-    videoUrl: "/videos/vid-1.mp4",
+    facebookUrl: "https://www.facebook.com/reel/123456789012345",
   },
   {
     id: "boiling-sap",
-    duration: "০:৩১",
     thumbnail: "/images/thumb-vid-2.png",
-    videoUrl: "/videos/vid-2.mp4",
+    facebookUrl: "https://www.facebook.com/reel/234567890123456",
   },
   {
     id: "patali-making",
-    duration: "০:১৩",
     thumbnail: "/images/thumb-vid-3.png",
-    videoUrl: "/videos/vid-3.mp4",
+    facebookUrl: "https://www.facebook.com/reel/345678901234567",
   },
 ];
 

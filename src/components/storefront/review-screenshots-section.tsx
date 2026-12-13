@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ChevronDown, ChevronUp, Star } from "lucide-react";
 import Lightbox from "yet-another-react-lightbox";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "yet-another-react-lightbox/styles.css";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -207,8 +208,8 @@ export function ReviewScreenshotsSection() {
               type="button"
               variant="ghost"
               onClick={() => setLightboxIndex(index)}
-              aria-label={`${item.alt} বড় করে দেখুন`}
-              className="group mb-2.5 block h-auto w-full break-inside-avoid rounded-lg border border-border bg-muted p-0 text-left transition-colors hover:border-neutral-400 sm:mb-4"
+              aria-label={`${item.alt} বড় করে দেখুন`}
+              className="group mb-2.5 block h-auto w-full cursor-zoom-in break-inside-avoid rounded-lg border border-border bg-muted p-0 text-left transition-colors hover:border-neutral-400 sm:mb-4"
             >
               <Image
                 src={item.src}
@@ -216,7 +217,7 @@ export function ReviewScreenshotsSection() {
                 width={item.width}
                 height={item.height}
                 sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 20vw"
-                className="h-auto w-full object-contain transition-transform duration-150 group-hover:scale-[1.01]"
+                className="h-auto w-full cursor-zoom-in object-contain transition-transform duration-150 group-hover:scale-[1.01]"
               />
             </Button>
           ))}
@@ -266,8 +267,14 @@ export function ReviewScreenshotsSection() {
         close={() => setLightboxIndex(-1)}
         index={lightboxIndex >= 0 ? lightboxIndex : 0}
         slides={slides}
+        plugins={[Zoom]}
         carousel={{ finite: false }}
         controller={{ closeOnBackdropClick: true }}
+        zoom={{
+          maxZoomPixelRatio: 3,
+          zoomInMultiplier: 2,
+          scrollToZoom: true,
+        }}
       />
     </section>
   );
