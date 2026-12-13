@@ -18,7 +18,6 @@ import { useCart } from "@/context/cart-context";
 import { formatBDT, toBanglaDigits } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { ProductBadge } from "./product-badge";
 import { ProductPrice } from "./product-price";
 
 const WHATSAPP_NUMBER_INTL = "8801XXXXXXXXX"; // Replace with your active WhatsApp number
@@ -33,7 +32,6 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
   const [quantity, setQuantity] = useState<number>(1);
   const [addedToBag, setAddedToBag] = useState<boolean>(false);
 
-  const badgeToRender = !product.inStock ? "out-of-stock" : product.badge ?? null;
   const totalPrice = product.price * quantity;
 
   const whatsappUrl = useMemo(() => {
@@ -86,12 +84,6 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
               sizes="(max-width: 1023px) 100vw, 50vw"
               className="object-cover"
             />
-
-            {badgeToRender && (
-              <div className="absolute left-3 top-3">
-                <ProductBadge type={badgeToRender} />
-              </div>
-            )}
           </div>
         </div>
 

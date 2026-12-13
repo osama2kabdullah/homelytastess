@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ArrowRight, Check, ShoppingBag } from "lucide-react";
 import { Product } from "@/types/storefront";
 import { useCart } from "@/context/cart-context";
-import { ProductBadge } from "./product-badge";
 import { ProductPrice } from "./product-price";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -48,12 +47,6 @@ export function ProductCard({ product }: ProductCardProps) {
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className="object-cover transition-transform duration-150 group-hover:scale-[1.02]"
           />
-
-          {badgeToRender && (
-            <div className="absolute left-2 top-2 sm:left-3 sm:top-3">
-              <ProductBadge type={badgeToRender} />
-            </div>
-          )}
         </div>
 
         <CardContent className="flex flex-1 flex-col gap-2 p-2.5 sm:p-4">

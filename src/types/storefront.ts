@@ -1,9 +1,3 @@
-export type ProductBadgeType =
-  | "trending"
-  | "fresh-batch"
-  | "limited-stock"
-  | "out-of-stock";
-
 export interface ProcessVideo {
   id: string;
   duration: string;
@@ -19,9 +13,10 @@ export interface Product {
   name: string;
   price: number;
   originalPrice?: number;
-  status?: "draft" | "published" | "archived" | null;
+  status?: "active" | "archived";
   unit: string;
   image: string;
   inStock: boolean;
-  category?: string;
+  category: ProductCategory;
+  shortNote?: string;
 }

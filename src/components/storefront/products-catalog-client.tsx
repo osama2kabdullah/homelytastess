@@ -8,7 +8,7 @@ import { toBanglaDigits } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { ProductGrid } from "./product-grid";
 
-const ITEMS_PER_PAGE = 8;
+const ITEMS_PER_PAGE = 10;
 
 interface ProductsCatalogClientProps {
   initialCategory?: "all" | ProductCategory;

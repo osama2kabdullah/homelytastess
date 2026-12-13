@@ -287,7 +287,7 @@ function CheckoutContent() {
             </div>
 
             <div className="flex justify-center pt-2">
-              <Button asChild size="lg" className="h-10 rounded-[8px] px-5 text-sm">
+              <Button size="lg" className="h-10 rounded-[8px] px-5 text-sm">
                 <Link href="/products/all">আরও পণ্য দেখুন</Link>
               </Button>
             </div>
@@ -307,7 +307,7 @@ function CheckoutContent() {
         <p className="mt-1.5 text-sm text-muted-foreground">
           আগে আপনার পছন্দের পণ্যটি ব্যাগে যোগ করুন।
         </p>
-        <Button asChild size="lg" className="mt-5 h-10 rounded-[8px] px-5 text-sm">
+        <Button size="lg" className="mt-5 h-10 rounded-[8px] px-5 text-sm">
           <Link href="/products/all">পণ্য দেখুন</Link>
         </Button>
       </main>
@@ -319,7 +319,6 @@ function CheckoutContent() {
     <main className="mx-auto max-w-[1320px] px-3 py-6 sm:px-6 sm:py-10">
       <div className="mb-5">
         <Button
-          asChild
           variant="ghost"
           size="sm"
           className="h-9 gap-1.5 rounded-[8px] px-2 text-xs font-medium text-muted-foreground hover:text-foreground sm:text-sm"
