@@ -43,7 +43,6 @@ import {
 interface ProductVideoItem {
   id: string;
   youtubeId: string;
-  title?: string;
 }
 
 interface SingleProductClientProps {
@@ -53,6 +52,11 @@ interface SingleProductClientProps {
     reviews?: string[];
   };
 }
+
+type CustomLightboxSlide = Slide & {
+  isVideo?: boolean;
+  embedUrl?: string;
+};
 
 type MobileMediaItem =
   | { kind: "image"; key: string; src: string; alt: string; slideIndex: number }
@@ -93,7 +97,10 @@ function YouTubeEmbedCard({
   onOpenPopup?: () => void;
 }) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const videoId = useMemo(() => extractYouTubeId(video.youtubeId), [video.youtubeId]);
+  const videoId = useMemo(
+    () => extractYouTubeId(video.youtubeId),
+    [video.youtubeId]
+  );
   const thumbSrc = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 
   const handleTrigger = () => {
@@ -116,7 +123,6 @@ function YouTubeEmbedCard({
         {!onOpenPopup && isPlaying ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
-            title={video.title || `${productName} ভিডিও`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
             className="h-full w-full border-0"
@@ -125,12 +131,12 @@ function YouTubeEmbedCard({
           <button
             type="button"
             onClick={handleTrigger}
-            aria-label={`${video.title || productName} ভিডিও প্লে করুন`}
+            aria-label={`${productName} ভিডিও প্লে করুন`}
             className="group relative flex h-full w-full items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Image
               src={thumbSrc}
-              alt={video.title || `${productName} ভিডিও থাম্বনেইল`}
+              alt={`${productName} ভিডিও থাম্বনেইল`}
               fill
               sizes={compact ? "50vw" : "(max-width: 1023px) 100vw, 50vw"}
               className="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
@@ -155,13 +161,6 @@ function YouTubeEmbedCard({
           </button>
         )}
       </div>
-
-      {!compact && video.title && (
-        <div className="flex items-center gap-2 border-t px-3.5 py-2.5 text-xs font-medium text-foreground sm:text-sm">
-          <Play className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <span className="line-clamp-1">{video.title}</span>
-        </div>
-      )}
     </Card>
   );
 }
@@ -199,7 +198,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
     [product.youtubeVideos]
   );
 
-  const imageSlides = useMemo<Slide[]>(
+  const imageSlides = useMemo<CustomLightboxSlide[]>(
     () =>
       images.map((src, idx) => ({
         src,
@@ -232,23 +231,20 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
     return combined.slice(0, 4);
   }, [images, videos, product.name]);
 
-  const lightboxSlides = useMemo<Slide[]>(() => {
-    const videoSlides: Slide[] = mobileMediaItems
-      .filter((item): item is Extract<MobileMediaItem, { kind: "video" }> => item.kind === "video")
+  const lightboxSlides = useMemo<CustomLightboxSlide[]>(() => {
+    const videoSlides: CustomLightboxSlide[] = mobileMediaItems
+      .filter(
+        (item): item is Extract<MobileMediaItem, { kind: "video" }> =>
+          item.kind === "video"
+      )
       .map((item) => ({
-        type: "video" as const,
-        title: item.video.title || `${product.name} ভিডিও`,
-        poster: item.thumbSrc,
-        sources: [
-          {
-            src: `https://www.youtube-nocookie.com/embed/${item.videoId}?autoplay=1&rel=0`,
-            type: "video/mp4",
-          },
-        ],
+        src: item.thumbSrc,
+        isVideo: true,
+        embedUrl: `https://www.youtube-nocookie.com/embed/${item.videoId}?autoplay=1&rel=0`,
       }));
 
     return [...imageSlides, ...videoSlides];
-  }, [imageSlides, mobileMediaItems, product.name]);
+  }, [imageSlides, mobileMediaItems]);
 
   const safeDesktopIndex = Math.min(
     desktopIndex,
@@ -654,15 +650,14 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
         }}
         render={{
           slide: ({ slide }) => {
-            if (slide.type === "video") {
-              const src = slide.sources?.[0]?.src;
-              if (!src) return null;
+            const customSlide = slide as CustomLightboxSlide;
+            if (customSlide.isVideo && customSlide.embedUrl) {
               return (
                 <div className="flex h-full w-full items-center justify-center px-3">
                   <div className="aspect-video w-full max-w-3xl overflow-hidden rounded-[10px] bg-black shadow-lg">
                     <iframe
-                      src={src}
-                      title={slide.title || `${product.name} ভিডিও`}
+                      src={customSlide.embedUrl}
+                      title={`${product.name} ভিডিও`}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                       className="h-full w-full border-0"

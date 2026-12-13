@@ -18,12 +18,10 @@ export const GUR_PRODUCTS: Product[] = [
       {
         id: "foil-gur-vid-1",
         youtubeId: "/videos/gallery-reels/reel-1.mp4",
-        title: "ফয়েল গুড় তৈরি ও প্যাকিংয়ের দৃশ্য",
       },
       {
         id: "foil-gur-vid-2",
         youtubeId: "/videos/vid-1.mp4",
-        title: "খেজুরের গুড়ের প্রিভিউ ভিডিও",
       },
     ],
     reviews: [
@@ -63,7 +61,6 @@ export const GUR_PRODUCTS: Product[] = [
       {
         id: "chocolate-gur-vid-1",
         youtubeId: "/videos/gallery-reels/reel-3.mp4",
-        title: "ঘন ও মোলায়েম চকলেট গুড়ের টেক্সচার",
       },
     ],
     reviews: [
@@ -100,7 +97,6 @@ export const GUR_PRODUCTS: Product[] = [
       {
         id: "badam-mosla-gur-vid-1",
         youtubeId: "/videos/gallery-reels/reel-5.mp4",
-        title: "বাদাম মসলা গুড় প্রিভিউ",
       },
     ],
     reviews: [
@@ -135,7 +131,6 @@ export const GUR_PRODUCTS: Product[] = [
       {
         id: "gol-khuri-gur-vid-1",
         youtubeId: "/videos/vid-2.mp4",
-        title: "গোল খুরি গুড় প্রিভিউ",
       },
     ],
     reviews: [
@@ -171,7 +166,6 @@ export const GUR_PRODUCTS: Product[] = [
       {
         id: "jhola-gur-vid-1",
         youtubeId: "/videos/gallery-reels/reel-7.mp4",
-        title: "ঝোলা গুড় প্রিভিউ",
       },
     ],
     reviews: [
@@ -206,7 +200,6 @@ export const GUR_PRODUCTS: Product[] = [
       {
         id: "dana-gur-vid-1",
         youtubeId: "/videos/gallery-reels/reel-9.mp4",
-        title: "দানা গুড় প্রিভিউ",
       },
     ],
     reviews: [
@@ -244,12 +237,10 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       {
         id: "amer-achar-vid-1",
         youtubeId: "/videos/gallery-reels/reel-11.mp4",
-        title: "আমের আচার প্রিভিউ",
       },
       {
         id: "amer-achar-vid-2",
         youtubeId: "/videos/vid-3.mp4",
-        title: "ঘরোয়া আচার তৈরির দৃশ্য",
       },
     ],
     reviews: [
@@ -285,7 +276,6 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       {
         id: "amsotto-vid-1",
         youtubeId: "/videos/gallery-reels/reel-13.mp4",
-        title: "আমসত্ত্ব প্রিভিউ",
       },
     ],
     reviews: [
@@ -319,7 +309,6 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       {
         id: "rosuner-achar-vid-1",
         youtubeId: "/videos/gallery-reels/reel-15.mp4",
-        title: "রসুনের আচার প্রিভিউ",
       },
     ],
     reviews: [
@@ -353,7 +342,6 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       {
         id: "gorur-mangser-achar-vid-1",
         youtubeId: "/videos/gallery-reels/reel-17.mp4",
-        title: "গরুর মাংসের আচার প্রিভিউ",
       },
     ],
     reviews: [
@@ -386,7 +374,6 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       {
         id: "tetuler-achar-vid-1",
         youtubeId: "/videos/gallery-reels/reel-19.mp4",
-        title: "তেঁতুল আচার প্রিভিউ",
       },
     ],
     reviews: [
@@ -418,7 +405,6 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       {
         id: "jolpai-achar-vid-1",
         youtubeId: "/videos/gallery-reels/reel-21.mp4",
-        title: "জলপাই আচার প্রিভিউ",
       },
     ],
     reviews: [
@@ -451,7 +437,6 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       {
         id: "chaltar-achar-vid-1",
         youtubeId: "/videos/gallery-reels/reel-2.mp4",
-        title: "চালতার আচার প্রিভিউ",
       },
     ],
     reviews: [
@@ -483,7 +468,6 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       {
         id: "hate-kata-semai-vid-1",
         youtubeId: "/videos/gallery-reels/reel-4.mp4",
-        title: "হাতে কাটা সেমাই প্রিভিউ",
       },
     ],
     reviews: [
@@ -511,7 +495,6 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       {
         id: "homemade-noodles-vid-1",
         youtubeId: "/videos/gallery-reels/reel-6.mp4",
-        title: "হোমমেড নুডুলস প্রিভিউ",
       },
     ],
     reviews: [
@@ -543,7 +526,6 @@ export const HOMEMADE_PRODUCTS: Product[] = [
       {
         id: "kumro-bori-vid-1",
         youtubeId: "/videos/gallery-reels/reel-8.mp4",
-        title: "পরিচ্ছন্ন রোদে শুকানো মাশকালাই ডালের কুমড়োবড়ি",
       },
     ],
     reviews: [
