@@ -46,7 +46,7 @@ export function StorefrontHero() {
 
 					{/* Small Square Collection Cards */}
 					<div className="pt-2">
-						<div className="grid max-w-2xl grid-cols-5 gap-2 sm:gap-3">
+						<div className="grid max-w-2xl grid-cols-4 gap-2 sm:grid-cols-5 sm:gap-3">
 							{HERO_COLLECTIONS.map((item) => (
 								<Card
 									key={item.label}

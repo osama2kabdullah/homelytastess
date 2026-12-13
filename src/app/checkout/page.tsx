@@ -181,7 +181,7 @@ function CheckoutContent() {
       <main className="mx-auto max-w-[760px] px-4 py-6 sm:px-6 sm:py-12">
         <Card className="rounded-[12px] p-4 sm:p-6">
           <CardHeader className="items-center px-0 pt-1 text-center">
-            <div className="mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
+            <div className="mb-2 mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
               <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
             </div>
 
