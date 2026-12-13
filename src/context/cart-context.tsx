@@ -41,6 +41,7 @@ interface CartContextValue {
   subtotal: number;
   isDrawerOpen: boolean;
   isHydrated: boolean;
+  cartJerkTrigger: number;
   lastOrder: CompletedOrder | null;
   openDrawer: () => void;
   closeDrawer: () => void;
@@ -60,6 +61,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
+  const [cartJerkTrigger, setCartJerkTrigger] = useState(0);
   const [lastOrder, setLastOrder] = useState<CompletedOrder | null>(null);
 
   // Hydrate from localStorage on mount
@@ -125,7 +127,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       });
 
       if (openAfterAdd) {
-        setIsDrawerOpen(true);
+        const isDesktop =
+          typeof window !== "undefined" &&
+          window.matchMedia("(min-width: 768px)").matches;
+
+        if (isDesktop) {
+          setIsDrawerOpen(true);
+        } else {
+          // On mobile: keep browsing uninterrupted and jerk the header bag icon
+          setCartJerkTrigger((prev) => prev + 1);
+        }
       }
     },
     []
@@ -177,6 +188,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       subtotal,
       isDrawerOpen,
       isHydrated,
+      cartJerkTrigger,
       lastOrder,
       openDrawer,
       closeDrawer,
@@ -192,6 +204,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       subtotal,
       isDrawerOpen,
       isHydrated,
+      cartJerkTrigger,
       lastOrder,
       openDrawer,
       closeDrawer,

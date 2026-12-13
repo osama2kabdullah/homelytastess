@@ -168,7 +168,7 @@ function CheckoutContent() {
 
   if (!isHydrated && !directSlug) {
     return (
-      <main className="mx-auto max-w-[1320px] px-3 py-10 sm:px-6">
+      <main className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-10">
         <div className="h-8 w-48 animate-pulse rounded bg-muted" />
         <div className="mt-6 h-80 w-full animate-pulse rounded-[10px] bg-muted" />
       </main>
@@ -178,25 +178,25 @@ function CheckoutContent() {
   // Toggle View 1: Order Confirmation Section on Same Page
   if (confirmedOrder) {
     return (
-      <main className="mx-auto max-w-[760px] px-3 py-8 sm:px-6 sm:py-12">
-        <Card className="rounded-[10px] p-2 sm:p-4">
-          <CardHeader className="items-center text-center">
+      <main className="mx-auto max-w-[760px] px-4 py-6 sm:px-6 sm:py-12">
+        <Card className="rounded-[12px] p-4 sm:p-6">
+          <CardHeader className="items-center px-0 pt-1 text-center">
             <div className="mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
               <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
             </div>
 
-            <CardTitle className="mx-auto text-2xl font-bold sm:text-3xl">
+            <CardTitle className="mx-auto text-2xl font-bold leading-snug sm:text-3xl">
               ধন্যবাদ! অর্ডার গৃহীত হয়েছে
             </CardTitle>
 
-            <CardDescription className="max-w-md text-xs leading-relaxed sm:text-sm">
+            <CardDescription className="max-w-md pt-1 text-sm leading-relaxed">
               আমাদের প্রতিনিধি শীঘ্রই আপনার নম্বরে কল করে অর্ডারটি নিশ্চিত করবেন।
             </CardDescription>
 
-            <div className="pt-2">
+            <div className="pt-3">
               <Badge
                 variant="secondary"
-                className="gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold sm:text-sm"
+                className="gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold"
               >
                 <span>অর্ডার আইডি:</span>
                 <span className="font-mono font-bold">
@@ -206,33 +206,41 @@ function CheckoutContent() {
             </div>
           </CardHeader>
 
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-6 px-0 pb-1">
             <Separator />
 
             {/* Customer & Delivery Summary */}
-            <div className="grid grid-cols-1 gap-4 rounded-[8px] border border-border bg-muted/30 p-4 text-xs sm:grid-cols-2 sm:text-sm">
-              <div>
-                <p className="text-muted-foreground">ক্রেতার নাম</p>
+            <div className="grid grid-cols-1 gap-4 rounded-[10px] border border-border bg-muted/30 p-4 text-sm sm:grid-cols-2">
+              <div className="space-y-0.5">
+                <p className="text-xs text-muted-foreground sm:text-sm">
+                  ক্রেতার নাম
+                </p>
                 <p className="font-semibold text-foreground">
                   {confirmedOrder.customerName}
                 </p>
               </div>
-              <div>
-                <p className="text-muted-foreground">মোবাইল নম্বর</p>
+              <div className="space-y-0.5">
+                <p className="text-xs text-muted-foreground sm:text-sm">
+                  মোবাইল নম্বর
+                </p>
                 <p className="font-semibold tabular-nums text-foreground">
                   {confirmedOrder.phone}
                 </p>
               </div>
-              <div className="sm:col-span-2">
-                <p className="text-muted-foreground">ডেলিভারি ঠিকানা</p>
-                <p className="font-semibold text-foreground">
+              <div className="space-y-0.5 sm:col-span-2">
+                <p className="text-xs text-muted-foreground sm:text-sm">
+                  ডেলিভারি ঠিকানা
+                </p>
+                <p className="leading-relaxed font-semibold text-foreground">
                   {confirmedOrder.address}
                 </p>
               </div>
               {confirmedOrder.note && (
-                <div className="sm:col-span-2">
-                  <p className="text-muted-foreground">বিশেষ নির্দেশনা</p>
-                  <p className="font-medium text-foreground">
+                <div className="space-y-0.5 sm:col-span-2">
+                  <p className="text-xs text-muted-foreground sm:text-sm">
+                    বিশেষ নির্দেশনা
+                  </p>
+                  <p className="leading-relaxed font-medium text-foreground">
                     {confirmedOrder.note}
                   </p>
                 </div>
@@ -240,31 +248,31 @@ function CheckoutContent() {
             </div>
 
             {/* Itemized Receipt */}
-            <div className="space-y-2.5">
-              <h2 className="text-sm font-bold text-foreground sm:text-base">
+            <div className="space-y-3">
+              <h2 className="text-base font-bold text-foreground">
                 অর্ডার বিবরণ
               </h2>
 
-              <ul className="divide-y divide-border rounded-[8px] border border-border">
+              <ul className="divide-y divide-border rounded-[10px] border border-border">
                 {confirmedOrder.items.map((item) => (
                   <li
                     key={item.productId}
-                    className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-xs sm:text-sm"
+                    className="flex items-center justify-between gap-3 px-4 py-3 text-sm"
                   >
-                    <span className="text-foreground">
+                    <span className="leading-snug text-foreground">
                       {item.name}{" "}
                       <span className="tabular-nums text-muted-foreground">
                         ({toBanglaDigits(item.quantity)} {item.unit})
                       </span>
                     </span>
-                    <span className="font-semibold tabular-nums text-foreground">
+                    <span className="shrink-0 font-semibold tabular-nums text-foreground">
                       {formatBDT(item.price * item.quantity)}
                     </span>
                   </li>
                 ))}
               </ul>
 
-              <div className="space-y-1.5 pt-2 text-xs sm:text-sm">
+              <div className="space-y-2 pt-2 text-sm">
                 <div className="flex justify-between text-muted-foreground">
                   <span>পণ্যের মূল্য</span>
                   <span className="tabular-nums">
@@ -277,7 +285,7 @@ function CheckoutContent() {
                     {formatBDT(confirmedOrder.deliveryCharge)}
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-border pt-2 text-sm font-bold text-foreground sm:text-base">
+                <div className="flex justify-between border-t border-border pt-2.5 text-base font-bold text-foreground">
                   <span>সর্বমোট (ক্যাশ অন ডেলিভারি)</span>
                   <span className="tabular-nums">
                     {formatBDT(confirmedOrder.total)}
@@ -287,7 +295,7 @@ function CheckoutContent() {
             </div>
 
             <div className="flex justify-center pt-2">
-              <Button size="lg" className="h-10 rounded-[8px] px-5 text-sm">
+              <Button size="lg" className="h-11 w-full rounded-[8px] px-6 text-sm font-semibold sm:w-auto">
                 <Link href="/products/all">আরও পণ্য দেখুন</Link>
               </Button>
             </div>
@@ -300,14 +308,14 @@ function CheckoutContent() {
   // Empty Checkout State
   if (checkoutItems.length === 0) {
     return (
-      <main className="mx-auto max-w-[1320px] px-3 py-14 text-center sm:px-6">
+      <main className="mx-auto max-w-[1320px] px-4 py-14 text-center sm:px-6">
         <h1 className="text-xl font-bold text-foreground sm:text-2xl">
           চেকআউট করার মতো কোনো পণ্য নেই
         </h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           আগে আপনার পছন্দের পণ্যটি ব্যাগে যোগ করুন।
         </p>
-        <Button size="lg" className="mt-5 h-10 rounded-[8px] px-5 text-sm">
+        <Button size="lg" className="mt-6 h-11 rounded-[8px] px-6 text-sm font-semibold">
           <Link href="/products/all">পণ্য দেখুন</Link>
         </Button>
       </main>
@@ -316,26 +324,29 @@ function CheckoutContent() {
 
   // Toggle View 2: Checkout Form Section
   return (
-    <main className="mx-auto max-w-[1320px] px-3 py-6 sm:px-6 sm:py-10">
-      <div className="mb-5">
+    <main className="mx-auto max-w-[1320px] px-4 py-6 pb-28 sm:px-6 sm:py-10 lg:pb-12">
+      <div className="mb-4 sm:mb-5">
         <Button
           variant="ghost"
           size="sm"
-          className="h-9 gap-1.5 rounded-[8px] px-2 text-xs font-medium text-muted-foreground hover:text-foreground sm:text-sm"
+          className="h-10 gap-2 rounded-[8px] px-2.5 text-sm font-medium text-muted-foreground hover:text-foreground"
         >
-          <Link className="flex items-center gap-1.5" href={directSlug ? `/products/${directSlug}` : "/cart"}>
+          <Link
+            className="flex items-center gap-2"
+            href={directSlug ? `/products/${directSlug}` : "/cart"}
+          >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{directSlug ? "পণ্যে ফিরে যান" : "ব্যাগে ফিরে যান"}</span>
           </Link>
         </Button>
       </div>
 
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+      <div className="mb-6 space-y-1.5">
+        <h1 className="text-2xl font-bold leading-snug text-foreground sm:text-3xl">
           অর্ডার সম্পন্ন করুন
         </h1>
-        <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-          কোনো অগ্রিম পেমেন্ট ছাড়াই ক্যাশ অন ডেলিভারিতে অর্ডার কনফার্ম করুন।
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          কোনো অগ্রিম পেমেন্ট ছাড়াই ক্যাশ অন ডেলিভারিতে অর্ডার কনফার্ম করুন।
         </p>
       </div>
 
@@ -345,70 +356,72 @@ function CheckoutContent() {
         className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8"
       >
         {/* Left: Customer Delivery Information */}
-        <Card className="rounded-[10px] lg:col-span-7">
-          <CardHeader>
+        <Card className="rounded-[12px] lg:col-span-7">
+          <CardHeader className="px-4 pt-5 pb-3 sm:px-6 sm:pt-6">
             <CardTitle className="text-base font-bold sm:text-lg">
               ডেলিভারি তথ্য দিন
             </CardTitle>
           </CardHeader>
 
-          <CardContent className="space-y-5">
+          <CardContent className="space-y-5 px-4 pb-5 sm:px-6 sm:pb-6">
             {error && (
-              <Alert variant="destructive" className="rounded-[8px]">
-                <AlertCircle className="h-4 w-4" aria-hidden="true" />
-                <AlertDescription className="text-xs font-medium sm:text-sm">
+              <Alert variant="destructive" className="rounded-[8px] p-3.5">
+                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <AlertDescription className="text-sm leading-snug font-medium">
                   {error}
                 </AlertDescription>
               </Alert>
             )}
 
             {/* Customer Name */}
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label
                 htmlFor="customerName"
-                className="flex items-center gap-1.5 text-xs font-semibold sm:text-sm"
+                className="flex items-center gap-1.5 text-sm font-semibold"
               >
-                <User className="h-3.5 w-3.5 text-muted-foreground" />
+                <User className="h-4 w-4 text-muted-foreground" />
                 <span>আপনার নাম *</span>
               </Label>
               <Input
                 id="customerName"
                 type="text"
+                autoComplete="name"
                 required
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                className="h-11 rounded-[8px]"
+                className="h-12 rounded-[8px] px-3.5 text-base"
               />
             </div>
 
             {/* Mobile Number */}
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label
                 htmlFor="customerPhone"
-                className="flex items-center gap-1.5 text-xs font-semibold sm:text-sm"
+                className="flex items-center gap-1.5 text-sm font-semibold"
               >
-                <Phone className="h-3.5 w-3.5 text-muted-foreground" />
+                <Phone className="h-4 w-4 text-muted-foreground" />
                 <span>মোবাইল নম্বর *</span>
               </Label>
               <Input
                 id="customerPhone"
                 type="tel"
                 inputMode="tel"
+                autoComplete="tel"
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="h-11 rounded-[8px] tabular-nums"
+                className="h-12 rounded-[8px] px-3.5 text-base tabular-nums"
               />
             </div>
 
             {/* Delivery Area */}
-            <div className="space-y-2">
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-foreground sm:text-sm">
-                <Truck className="h-3.5 w-3.5 text-muted-foreground" />
+            <div className="space-y-2.5">
+              <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                <Truck className="h-4 w-4 text-muted-foreground" />
                 <span>ডেলিভারি এলাকা *</span>
               </span>
 
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {(["dhaka", "outside"] as const).map((zone) => {
                   const selected = deliveryZone === zone;
                   const info = DELIVERY_RATES[zone];
@@ -417,16 +430,16 @@ function CheckoutContent() {
                       key={zone}
                       type="button"
                       onClick={() => setDeliveryZone(zone)}
-                      className={`flex items-center justify-between rounded-[8px] border px-3.5 py-3 text-left transition-colors ${
+                      className={`flex min-h-[52px] items-center justify-between gap-3 rounded-[10px] border px-4 py-3 text-left transition-colors ${
                         selected
-                          ? "border-foreground bg-muted/60"
+                          ? "border-foreground bg-muted/60 ring-1 ring-foreground"
                           : "border-border bg-background hover:bg-muted/30"
                       }`}
                     >
-                      <span className="text-xs font-medium text-foreground sm:text-sm">
+                      <span className="text-sm leading-snug font-medium text-foreground">
                         {info.label}
                       </span>
-                      <span className="text-xs font-bold tabular-nums text-foreground sm:text-sm">
+                      <span className="shrink-0 text-sm font-bold tabular-nums text-foreground">
                         {formatBDT(info.fee)}
                       </span>
                     </button>
@@ -436,30 +449,31 @@ function CheckoutContent() {
             </div>
 
             {/* Full Address */}
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label
                 htmlFor="customerAddress"
-                className="flex items-center gap-1.5 text-xs font-semibold sm:text-sm"
+                className="flex items-center gap-1.5 text-sm font-semibold"
               >
-                <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
+                <MapPin className="h-4 w-4 text-muted-foreground" />
                 <span>পূর্ণ ঠিকানা *</span>
               </Label>
               <Textarea
                 id="customerAddress"
                 rows={3}
+                autoComplete="street-address"
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="বাসা/হোল্ডিং, রোড/গ্রাম, থানা ও জেলার নাম লিখুন"
-                className="rounded-[8px] p-3.5"
+                className="min-h-[96px] rounded-[8px] p-3.5 text-base leading-relaxed"
               />
             </div>
 
             {/* Optional Note */}
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label
                 htmlFor="orderNote"
-                className="block text-xs font-semibold sm:text-sm"
+                className="block text-sm font-semibold"
               >
                 বিশেষ নির্দেশনা (ঐচ্ছিক)
               </Label>
@@ -468,8 +482,8 @@ function CheckoutContent() {
                 type="text"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="যেমন: বিকেলে ডেলিভারি দিলে ভালো হয়"
-                className="h-10 rounded-[8px]"
+                placeholder="যেমন: বিকেলে ডেলিভারি দিলে ভালো হয়"
+                className="h-11 rounded-[8px] px-3.5 text-base"
               />
             </div>
           </CardContent>
@@ -477,39 +491,39 @@ function CheckoutContent() {
 
         {/* Right: Order Summary & COD Confirm */}
         <aside className="lg:sticky lg:top-20 lg:col-span-5">
-          <Card className="rounded-[10px] bg-muted/30">
-            <CardHeader>
+          <Card className="rounded-[12px] bg-muted/30">
+            <CardHeader className="px-4 pt-5 pb-3 sm:px-6 sm:pt-6">
               <CardTitle className="text-base font-bold sm:text-lg">
                 আপনার অর্ডার তালিকা
               </CardTitle>
             </CardHeader>
 
-            <CardContent className="space-y-4">
-              <ul className="space-y-2.5">
+            <CardContent className="space-y-4 px-4 pb-5 sm:space-y-5 sm:px-6 sm:pb-6">
+              <ul className="space-y-3">
                 {checkoutItems.map((item) => (
                   <li
                     key={item.productId}
-                    className="flex items-center gap-3 rounded-[8px] border border-border bg-background p-2.5"
+                    className="flex items-center gap-3.5 rounded-[10px] border border-border bg-background p-3"
                   >
-                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded border border-border bg-muted">
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[8px] border border-border bg-muted">
                       <Image
                         src={item.image}
                         alt={item.name}
                         fill
-                        sizes="48px"
+                        sizes="56px"
                         className="object-cover"
                       />
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-semibold text-foreground sm:text-sm">
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <p className="truncate text-sm font-semibold text-foreground">
                         {item.name}
                       </p>
-                      <p className="text-[11px] tabular-nums text-muted-foreground sm:text-xs">
+                      <p className="text-xs tabular-nums text-muted-foreground sm:text-sm">
                         {formatBDT(item.price)} × {toBanglaDigits(item.quantity)}{" "}
                         {item.unit}
                       </p>
                     </div>
-                    <span className="text-xs font-bold tabular-nums text-foreground sm:text-sm">
+                    <span className="shrink-0 text-sm font-bold tabular-nums text-foreground">
                       {formatBDT(item.price * item.quantity)}
                     </span>
                   </li>
@@ -518,19 +532,19 @@ function CheckoutContent() {
 
               <Separator />
 
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
+              <div className="space-y-2.5 text-sm">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-muted-foreground">পণ্যের মোট মূল্য</span>
                   <span className="font-medium tabular-nums text-foreground">
                     {formatBDT(subtotal)}
                   </span>
                 </div>
 
-                <div className="flex justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-muted-foreground">
                     ডেলিভারি চার্জ ({DELIVERY_RATES[deliveryZone].label})
                   </span>
-                  <span className="font-medium tabular-nums text-foreground">
+                  <span className="shrink-0 font-medium tabular-nums text-foreground">
                     {formatBDT(deliveryCharge)}
                   </span>
                 </div>
@@ -538,8 +552,8 @@ function CheckoutContent() {
 
               <Separator />
 
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold text-foreground sm:text-base">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-base font-bold text-foreground">
                   সর্বমোট পরিশোধযোগ্য
                 </span>
                 <span className="text-xl font-bold tabular-nums text-foreground">
@@ -548,14 +562,13 @@ function CheckoutContent() {
               </div>
 
               {/* Payment Method Badge */}
-              <div className="flex items-center gap-2.5 rounded-[8px] border border-border bg-background px-3.5 py-2.5 text-xs text-foreground sm:text-sm">
+              <div className="flex items-center gap-3 rounded-[10px] border border-border bg-background px-4 py-3 text-sm leading-snug text-foreground">
                 <ShieldCheck
-                  className="h-4 w-4 shrink-0 text-emerald-600"
+                  className="h-5 w-5 shrink-0 text-emerald-600"
                   aria-hidden="true"
                 />
                 <span>
-                  পেমেন্ট পদ্ধতি:{" "}
-                  <strong>ক্যাশ অন ডেলিভারি (হাতে পেয়ে টাকা)</strong>
+                  <strong>ক্যাশ অন ডেলিভারি (হাতে পেয়ে টাকা)</strong>
                 </span>
               </div>
 
@@ -563,9 +576,9 @@ function CheckoutContent() {
                 type="submit"
                 size="lg"
                 disabled={submitting}
-                className="h-12 w-full rounded-[8px] text-sm font-semibold sm:text-base"
+                className="h-12 w-full rounded-[8px] px-4 text-base font-semibold"
               >
-                <CheckCircle2 className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                <CheckCircle2 className="mr-1.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>
                   {submitting
                     ? "অর্ডার কনফার্ম হচ্ছে..."
@@ -584,7 +597,7 @@ export default function CheckoutPage() {
   return (
     <Suspense
       fallback={
-        <main className="mx-auto max-w-[1320px] px-3 py-10 sm:px-6">
+        <main className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 sm:py-10">
           <div className="h-8 w-48 animate-pulse rounded bg-muted" />
           <div className="mt-6 h-80 w-full animate-pulse rounded-[10px] bg-muted" />
         </main>

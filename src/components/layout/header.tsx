@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
@@ -25,7 +25,25 @@ const WHATSAPP_NUMBER_INTL = "8801XXXXXXXXX"; // Replace with your active WhatsA
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { totalItems, openDrawer, isHydrated } = useCart();
+  const [isJerking, setIsJerking] = useState(false);
+  const { totalItems, openDrawer, isHydrated, cartJerkTrigger } = useCart();
+
+  useEffect(() => {
+    if (cartJerkTrigger === 0) return;
+
+    setIsJerking(false);
+    const raf = window.requestAnimationFrame(() => {
+      setIsJerking(true);
+    });
+    const timer = window.setTimeout(() => {
+      setIsJerking(false);
+    }, 700);
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [cartJerkTrigger]);
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER_INTL}?text=${encodeURIComponent(
     "আসসালামু আলাইকুম ঘরোয়া স্বাদ, আমি অর্ডার করতে চাচ্ছি।"
@@ -84,7 +102,11 @@ export function Header() {
             size="icon-sm"
             onClick={openDrawer}
             aria-label="আপনার ব্যাগ দেখুন"
-            className="relative"
+            className={`relative transition-colors ${
+              isJerking
+                ? "animate-header-bag-jerk border-foreground bg-muted"
+                : ""
+            }`}
           >
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             {badgeCount > 0 && (

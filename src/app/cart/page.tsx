@@ -40,11 +40,8 @@ export default function CartPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-            আপনার অর্ডার ব্যাগ
+            মোট {toBanglaDigits(totalItems)}টি আইটেম
           </h1>
-          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-            মোট {toBanglaDigits(totalItems)}টি আইটেম নির্বাচিত আছে
-          </p>
         </div>
 
         <Link

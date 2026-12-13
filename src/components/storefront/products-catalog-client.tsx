@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Product, ProductCategory } from "@/types/storefront";
 import { CATEGORY_FILTERS, getProductsByCategory } from "@/data/products";
@@ -9,6 +10,16 @@ import { Button } from "@/components/ui/button";
 import { ProductGrid } from "./product-grid";
 
 const ITEMS_PER_PAGE = 10;
+const VALID_CATEGORIES = new Set<string>(
+  CATEGORY_FILTERS.map((c) => c.value)
+);
+
+function parseCategory(value: string | null | undefined): "all" | ProductCategory {
+  if (value && VALID_CATEGORIES.has(value)) {
+    return value as "all" | ProductCategory;
+  }
+  return "all";
+}
 
 interface ProductsCatalogClientProps {
   initialCategory?: "all" | ProductCategory;
@@ -19,10 +30,27 @@ export function ProductsCatalogClient({
   initialCategory = "all",
   products,
 }: ProductsCatalogClientProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const urlCategory = searchParams.get("category");
+  const resolvedInitialCategory = urlCategory
+    ? parseCategory(urlCategory)
+    : parseCategory(initialCategory);
+
   const [selectedCategory, setSelectedCategory] = useState<
     "all" | ProductCategory
-  >(initialCategory);
+  >(resolvedInitialCategory);
   const [currentPage, setCurrentPage] = useState<number>(1);
+
+  useEffect(() => {
+    const nextCategory = urlCategory
+      ? parseCategory(urlCategory)
+      : parseCategory(initialCategory);
+    setSelectedCategory(nextCategory);
+    setCurrentPage(1);
+  }, [urlCategory, initialCategory]);
 
   const filteredProducts = useMemo(() => {
     if (products) {
@@ -47,6 +75,23 @@ export function ProductsCatalogClient({
   const handleSelectCategory = (category: "all" | ProductCategory) => {
     setSelectedCategory(category);
     setCurrentPage(1);
+
+    // If on /products/[category] route, navigate to that route; otherwise update ?category= query
+    if (pathname?.startsWith("/products/") && pathname !== "/products/all") {
+      router.push(category === "all" ? "/products/all" : `/products/${category}`);
+      return;
+    }
+
+    const params = new URLSearchParams(searchParams.toString());
+    if (category === "all") {
+      params.delete("category");
+    } else {
+      params.set("category", category);
+    }
+    const queryString = params.toString();
+    router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    });
   };
 
   const handlePageChange = (page: number) => {

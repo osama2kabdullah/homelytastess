@@ -3,9 +3,21 @@ export interface ProcessVideo {
   duration: string;
   thumbnail: string;
   videoUrl: string;
-};
+}
 
 export type ProductCategory = "gur" | "achar" | "semai" | "noodles" | "kumro-bori";
+
+export type ProductBadgeType =
+  | "best-seller"
+  | "winter-special"
+  | "popular"
+  | "pitha-best"
+  | "out-of-stock";
+
+export interface ProductVideoItem {
+  id: string;
+  youtubeId: string;
+}
 
 export interface Product {
   id: string;
@@ -16,7 +28,11 @@ export interface Product {
   status?: "active" | "archived";
   unit: string;
   image: string;
+  gallery?: string[];
+  youtubeVideos?: ProductVideoItem[];
   inStock: boolean;
   category: ProductCategory;
   shortNote?: string;
+  reviews?: string[];
+  badge?: ProductBadgeType;
 }

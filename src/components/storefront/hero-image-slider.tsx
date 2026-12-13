@@ -50,7 +50,7 @@ export function HeroImageSlider() {
 	}
 
 	return (
-		<div className="relative aspect-[4/5] w-full overflow-hidden rounded-[12px] border border-border bg-background [&_.swiper-pagination-bullet-active]:bg-neutral-900 [&_.swiper-pagination-bullet]:bg-white/90 [&_.swiper-pagination-bullet]:opacity-90">
+		<div className="relative aspect-[4/4] w-full overflow-hidden rounded-[12px] border border-border bg-background [&_.swiper-pagination-bullet-active]:bg-neutral-900 [&_.swiper-pagination-bullet]:bg-white/90 [&_.swiper-pagination-bullet]:opacity-90">
 			<Swiper
 				modules={[Autoplay, Pagination]}
 				slidesPerView={1}

@@ -42,16 +42,11 @@ export function StorefrontHero() {
 						কোন প্রকার কেমিক্যাল বা প্রিজারভেটিভ ছাড়াই হোমমেড পণ্য সরাসরি আপনার ঘরে
 						পৌঁছে দিচ্ছি।
 					</h1>
-
-					<p className="max-w-xl text-[15px] leading-[1.65] text-muted-foreground sm:text-[17px]">
-						রাজশাহীতে আমাদের নিজস্ব তদারকিতে প্রতিটি পণ্য তৈরি করা হয় বাসা থেকেই।
-						খাঁটি খেজুরের গুড় থেকে শুরু করে রোদে শুকানো কুমড়োবড়ি ও আচার—কোনো কৃত্রিম
-						রঙ বা বাড়তি চিনি ছাড়াই সরাসরি পৌঁছে দিচ্ছি আপনার ঘরে।
-					</p>
+					
 
 					{/* Small Square Collection Cards */}
 					<div className="pt-2">
-						<div className="grid max-w-md grid-cols-4 gap-2 sm:gap-3">
+						<div className="grid max-w-2xl grid-cols-5 gap-2 sm:gap-3">
 							{HERO_COLLECTIONS.map((item) => (
 								<Card
 									key={item.label}
