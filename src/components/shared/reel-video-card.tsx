@@ -3,8 +3,8 @@
 import { useEffect, useMemo } from "react";
 import Image from "next/image";
 import { Play } from "lucide-react";
-import { getFacebookEmbedUrl } from "@/lib/utils";
-import { cn } from "@/lib/utils";
+
+import { cn, getFacebookEmbedUrl } from "@/lib/utils";
 import { ProcessVideo } from "@/types/storefront";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -56,8 +56,14 @@ export function ReelVideoCard({
   }, [isPlaying, activeKey]);
 
   return (
-    <Card size="sm" className={cn("gap-0 overflow-hidden rounded-lg py-0", className)}>
-      <CardContent className="relative aspect-[9/16] w-full bg-neutral-900 p-0">
+    <Card
+      size="sm"
+      className={cn(
+        "!block w-full min-w-0 gap-0 overflow-hidden rounded-lg p-0",
+        className
+      )}
+    >
+      <CardContent className="relative block aspect-[9/16] w-full overflow-hidden bg-neutral-950 p-0">
         {isPlaying && embedSrc ? (
           <iframe
             src={embedSrc}
@@ -66,15 +72,28 @@ export function ReelVideoCard({
             frameBorder={0}
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
             allowFullScreen
-            className="h-full w-full border-0"
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              width: "100%",
+              height: "100%",
+              maxWidth: "none",
+            }}
+            className="border-0"
           />
         ) : (
           <Button
             type="button"
             variant="ghost"
-            onClick={() => onPlay?.(video)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onPlay?.(video);
+            }}
             aria-label="ভিডিও দেখুন"
-            className="group relative h-full w-full rounded-none p-0 text-left hover:bg-transparent"
+            className="group relative block h-full w-full rounded-none p-0 text-left hover:bg-transparent"
           >
             <Image
               src={video.thumbnail}
@@ -86,7 +105,10 @@ export function ReelVideoCard({
 
             <span className="absolute inset-0 flex items-center justify-center bg-black/20">
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-background/95 text-foreground shadow-sm transition-transform duration-150 group-hover:scale-105">
-                <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
+                <Play
+                  className="ml-0.5 h-5 w-5 fill-current"
+                  aria-hidden="true"
+                />
               </span>
             </span>
           </Button>

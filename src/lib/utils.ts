@@ -11,7 +11,7 @@ export function getFacebookEmbedUrl(urlOrId?: string | null): string {
   const params = new URLSearchParams({
     href: fullUrl,
     show_text: "false",
-    autoplay: "true",
+    autoplay: "1",
   });
 
   return `https://www.facebook.com/plugins/video.php?${params.toString()}`;

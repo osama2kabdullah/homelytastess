@@ -35,7 +35,7 @@ async function StorefrontCatalogSections() {
         className="mx-auto max-w-[1320px] px-3 py-10 sm:px-6 sm:py-12 md:py-16"
       >
         <SectionHeading title="শুধুমাত্র খেজুরের রস দিয়ে তৈরী করছি ৬ রকম গুড়" />
-        <GurVideos />
+        {/* <GurVideos /> */}
         <ProductGrid products={gurProducts} />
       </section>
 
@@ -75,7 +75,7 @@ export default function HomePage() {
 
       <ReviewScreenshotsSection />
 
-      <AuthenticProofSection />
+      {/* <AuthenticProofSection /> */}
     </main>
   );
 }

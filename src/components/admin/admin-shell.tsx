@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import NextTopLoader from "nextjs-toploader";
 import { usePathname } from "next/navigation";
-import { Hind_Siliguri, Inter } from "next/font/google";
+import { Noto_Sans_Bengali, Inter } from "next/font/google";
 import "@/app/admin.css";
 import {
   LayoutGrid,
@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/sheet";
 import { logoutAdminAction } from "@/app/admin/actions";
 
-const hindSiliguri = Hind_Siliguri({
+const hindSiliguri = Noto_Sans_Bengali({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-bangla",

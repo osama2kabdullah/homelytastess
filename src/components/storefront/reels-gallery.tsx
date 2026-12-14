@@ -162,7 +162,7 @@ export function ReelsGallery() {
               {REEL_GALLERY_ITEMS.map((reel) => (
                 <SwiperSlide
                   key={reel.id}
-                  className="!w-[220px] sm:!w-[220px]"
+                  className="!h-[391px] !w-[220px] sm:!w-[220px]"
                 >
                   <ReelVideoCard
                     video={reel}

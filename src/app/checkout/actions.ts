@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { orders, orderItems } from "@/db/schema";
+import { FIXED_DELIVERY_CHARGE } from "@/lib/delivery";
 import { getStorefrontProductBySlug } from "@/lib/storefront-data";
 import type { CartItem } from "@/context/cart-context";
 
@@ -30,7 +31,6 @@ export async function getDirectCheckoutItem(
 export interface PlaceOrderPayload {
   customerName: string;
   phone: string;
-  deliveryZone: "dhaka" | "outside";
   address: string;
   note?: string;
   items: CartItem[];
@@ -55,7 +55,7 @@ function generateOrderCode(extended = false): string {
 export async function placeOrderAction(
   payload: PlaceOrderPayload
 ): Promise<PlaceOrderResult> {
-  const deliveryCharge = payload.deliveryZone === "dhaka" ? 70 : 130;
+  const deliveryCharge = FIXED_DELIVERY_CHARGE;
   const sanitizedItems = payload.items.map((item) => {
     const qty = Math.max(1, Math.round(Number(item.quantity) || 1));
     const unitPrice = Math.max(0, Math.round(Number(item.price) || 0));
@@ -81,7 +81,6 @@ export async function placeOrderAction(
         id: orderId,
         customerName: payload.customerName.trim(),
         phone: payload.phone.trim(),
-        deliveryZone: payload.deliveryZone,
         address: payload.address.trim(),
         customerNote: payload.note?.trim() || null,
         subtotal,
@@ -135,10 +134,10 @@ export async function placeOrderAction(
     orderId,
     customerName: payload.customerName,
     phone: payload.phone,
-    deliveryZone: payload.deliveryZone,
     address: payload.address,
     note: payload.note,
     items: sanitizedItems,
+    deliveryCharge,
     total,
   });
 

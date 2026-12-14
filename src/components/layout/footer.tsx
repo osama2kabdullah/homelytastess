@@ -9,17 +9,20 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import {
+  WhatsAppLogoIcon,
+  WhatsAppNumberText,
+  WHATSAPP_NUMBER_INTL,
+} from "@/components/shared/whatsapp-button-content";
 
 const QUICK_LINKS = [
   { label: "শীতের খাঁটি গুড়", href: "/#winter-gur" },
   { label: "সকল পণ্য", href: "/products/all" },
-  { label: "কাজের রিল ভিডিও", href: "/#our-process" },
+  // { label: "কাজের রিল ভিডিও", href: "/#our-process" },
   { label: "ক্রেতাদের রিভিউ", href: "/#reviews" },
 ];
 
-const WHATSAPP_NUMBER_INTL = "8801XXXXXXXXX"; // Replace with your active WhatsApp number (country code + number)
-const WHATSAPP_DISPLAY = "+৮৮০ ১XXX-XXXXXX";
-const FACEBOOK_PAGE_URL = "https://www.facebook.com/"; // Replace with your ঘরোয়া স্বাদ Facebook page URL
+const FACEBOOK_PAGE_URL = "https://www.facebook.com/homelytastess/"; // Replace with your ঘরোয়া স্বাদ Facebook page URL
 
 export function Footer() {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER_INTL}?text=${encodeURIComponent(
@@ -90,11 +93,11 @@ export function Footer() {
                   className="h-4 w-4 shrink-0 text-foreground"
                   aria-hidden="true"
                 />
-                <span>সকাল ৯টা – রাত ১০টা</span>
+                <span>সকাল 9টা – রাত 10টা</span>
               </p>
             </div>
 
-            <div className="flex flex-col gap-2.5 pt-1">
+            <div className="flex  flex-col gap-2.5 pt-1">
               <Button
                 render={
                   <a
@@ -104,18 +107,11 @@ export function Footer() {
                   />
                 }
                 variant="outline"
-                className="h-10 w-full justify-between"
+                className="h-10 justify-start"
                 nativeButton={false}
               >
-                <span className="inline-flex items-center gap-2">
-                  <MessageCircle
-                    className="h-4 w-4 shrink-0 text-success"
-                    aria-hidden="true"
-                  />
-                  <span className="tabular-nums">
-                    WhatsApp ({WHATSAPP_DISPLAY})
-                  </span>
-                </span>
+                <WhatsAppLogoIcon className="h-4 w-4 shrink-0" />
+                <WhatsAppNumberText />
                 <ArrowUpRight
                   className="h-4 w-4 shrink-0 text-muted-foreground"
                   aria-hidden="true"
@@ -132,7 +128,7 @@ export function Footer() {
                   />
                 }
                 variant="outline"
-                className="h-10 w-full justify-between"
+                className="h-10 justify-start"
               >
                 <span className="inline-flex items-center gap-2">
                   <ThumbsUp

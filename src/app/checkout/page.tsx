@@ -11,11 +11,11 @@ import {
   MapPin,
   Phone,
   ShieldCheck,
-  Truck,
   User,
 } from "lucide-react";
 import { getDirectCheckoutItem, placeOrderAction } from "./actions";
 import { CartItem, CompletedOrder, useCart } from "@/context/cart-context";
+import { FIXED_DELIVERY_CHARGE } from "@/lib/delivery";
 import { formatBDT, toBanglaDigits } from "@/lib/format";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -31,11 +31,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
-
-const DELIVERY_RATES = {
-  dhaka: { label: "ঢাকা সিটির ভেতরে", fee: 70 },
-  outside: { label: "ঢাকার বাইরে (সারা বাংলাদেশ)", fee: 130 },
-} as const;
 
 function normalizeBanglaDigitsToEnglish(input: string): string {
   const map: Record<string, string> = {
@@ -99,9 +94,6 @@ function CheckoutContent() {
 
   const [customerName, setCustomerName] = useState("");
   const [phone, setPhone] = useState("");
-  const [deliveryZone, setDeliveryZone] = useState<"dhaka" | "outside">(
-    "dhaka"
-  );
   const [address, setAddress] = useState("");
   const [note, setNote] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -119,7 +111,7 @@ function CheckoutContent() {
     [checkoutItems]
   );
 
-  const deliveryCharge = DELIVERY_RATES[deliveryZone].fee;
+  const deliveryCharge = FIXED_DELIVERY_CHARGE;
   const grandTotal = subtotal + deliveryCharge;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -164,7 +156,6 @@ function CheckoutContent() {
       const result = await placeOrderAction({
         customerName: trimmedName,
         phone: cleanedPhone,
-        deliveryZone,
         address: trimmedAddress,
         note: note.trim() || undefined,
         items: checkoutItems,
@@ -175,7 +166,6 @@ function CheckoutContent() {
         createdAt: result.createdAt,
         customerName: trimmedName,
         phone: cleanedPhone,
-        deliveryZone,
         address: trimmedAddress,
         note: note.trim() || undefined,
         items: checkoutItems,
@@ -223,7 +213,7 @@ function CheckoutContent() {
               ধন্যবাদ! অর্ডার গৃহীত হয়েছে
             </CardTitle>
 
-            <CardDescription className="max-w-md pt-1 text-sm leading-relaxed">
+            <CardDescription className="max-w-md pt-1 text-sm leading-relaxed mx-auto">
               আমাদের প্রতিনিধি শীঘ্রই আপনার নম্বরে কল করে অর্ডারটি নিশ্চিত করবেন।
             </CardDescription>
 
@@ -450,39 +440,6 @@ function CheckoutContent() {
               />
             </div>
 
-            <div className="space-y-2.5">
-              <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                <Truck className="h-4 w-4 text-muted-foreground" />
-                <span>ডেলিভারি এলাকা *</span>
-              </span>
-
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {(["dhaka", "outside"] as const).map((zone) => {
-                  const selected = deliveryZone === zone;
-                  const info = DELIVERY_RATES[zone];
-                  return (
-                    <button
-                      key={zone}
-                      type="button"
-                      onClick={() => setDeliveryZone(zone)}
-                      className={`flex min-h-[52px] items-center justify-between gap-3 rounded-[10px] border px-4 py-3 text-left transition-colors ${
-                        selected
-                          ? "border-foreground bg-muted/60 ring-1 ring-foreground"
-                          : "border-border bg-background hover:bg-muted/30"
-                      }`}
-                    >
-                      <span className="text-sm font-medium leading-snug text-foreground">
-                        {info.label}
-                      </span>
-                      <span className="shrink-0 text-sm font-bold tabular-nums text-foreground">
-                        {formatBDT(info.fee)}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             <div className="space-y-2">
               <Label
                 htmlFor="customerAddress"
@@ -573,9 +530,7 @@ function CheckoutContent() {
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-muted-foreground">
-                    ডেলিভারি চার্জ ({DELIVERY_RATES[deliveryZone].label})
-                  </span>
+                  <span className="text-muted-foreground">ডেলিভারি চার্জ</span>
                   <span className="shrink-0 font-medium tabular-nums text-foreground">
                     {formatBDT(deliveryCharge)}
                   </span>

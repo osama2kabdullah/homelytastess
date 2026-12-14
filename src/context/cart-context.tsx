@@ -25,7 +25,6 @@ export interface CompletedOrder {
   createdAt: string;
   customerName: string;
   phone: string;
-  deliveryZone: "dhaka" | "outside";
   address: string;
   note?: string;
   items: CartItem[];

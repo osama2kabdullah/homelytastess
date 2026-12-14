@@ -28,7 +28,6 @@ export interface AdminOrderRecord {
   id: string;
   customerName: string;
   phone: string;
-  deliveryZone: "dhaka" | "outside";
   address: string;
   customerNote: string | null;
   adminNote: string | null;
@@ -301,14 +300,7 @@ export function OrderFulfillmentList({
                       <p className="flex items-start gap-1.5 leading-relaxed text-muted-foreground">
                         <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground/70" />
                         <span>
-                          {order.address}{" "}
-                          <span className="font-medium text-foreground">
-                            (
-                            {order.deliveryZone === "dhaka"
-                              ? "ঢাকা সিটি"
-                              : "ঢাকার বাইরে"}
-                            )
-                          </span>
+                          {order.address}
                         </span>
                       </p>
 

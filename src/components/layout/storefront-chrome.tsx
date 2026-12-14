@@ -1,7 +1,7 @@
 // components/layout/storefront-chrome.tsx
 "use client";
 
-import { Hind_Siliguri, Inter } from "next/font/google";
+import { Noto_Sans_Bengali, Inter } from "next/font/google";
 import "@/app/globals.css";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -9,7 +9,7 @@ import NextTopLoader from "nextjs-toploader";
 import { CartDrawer } from "@/components/storefront/cart-drawer";
 import { CartProvider } from "@/context/cart-context";
 
-const hindSiliguri = Hind_Siliguri({
+const hindSiliguri = Noto_Sans_Bengali({
   subsets: ["bengali", "latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-bangla",

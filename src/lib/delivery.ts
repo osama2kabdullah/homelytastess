@@ -1,0 +1,1 @@
+export const FIXED_DELIVERY_CHARGE = 130;

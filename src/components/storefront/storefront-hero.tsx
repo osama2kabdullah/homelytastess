@@ -3,33 +3,34 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { HeroImageSlider } from "./hero-image-slider";
 import { Card } from "@/components/ui/card";
+import { Star } from "lucide-react";
 
 const HERO_COLLECTIONS = [
 	{
 		label: "আচার",
 		image: "/images/achar-catagory.jpg",
-		href: "#all-products",
+		href: "/products/all?category=achar",
 	},
 	{
 		label: "কুমড়োবড়ি ",
 		image: "/images/kumro-bori.jpg",
-		href: "#all-products",
+		href: "/products/all?category=kumro-bori",
 	},
 	{
 		label: "গুড়",
 		image: "/images/jholagur-catagory.jpg",
-		href: "#winter-gur",
+		href: "/products/all?category=gur",
 	},
 	{
 		label: "নুডুলস",
 		image: "/images/noodles.jpg",
-		href: "#all-products",
+		href: "/products/all?category=noodles",
 	},
-	{
-		label: "চিপস",
-		image: "/images/alur-chips.jpg",
-		href: "#all-products",
-	},
+	// {
+	// 	label: "চিপস",
+	// 	image: "/images/alur-chips.jpg",
+	// 	href: "#all-products",
+	// },
 ];
 
 export function StorefrontHero() {
@@ -85,15 +86,19 @@ export function StorefrontHero() {
 						>
 							Shop Now
 						</Button>
-						<Button
-							nativeButton={false}
-							render={<Link href="#reviews" />}
-							variant="outline"
-							size="lg"
-							className="h-11 w-full rounded-[8px] border-border bg-background px-5 text-[15px] font-medium sm:w-auto"
-						>
-							Reviews
-						</Button>
+<Link
+	href="#reviews"
+	className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-border bg-background px-5 text-[15px] font-medium text-foreground transition-colors hover:bg-muted/50 sm:w-auto"
+>
+	<span className="flex items-center gap-0.5 text-[#D97706]" aria-hidden="true">
+		<Star className="h-4 w-4 fill-[#D97706]" />
+		<Star className="h-4 w-4 fill-[#D97706]" />
+		<Star className="h-4 w-4 fill-[#D97706]" />
+		<Star className="h-4 w-4 fill-[#D97706]" />
+		<Star className="h-4 w-4 fill-[#D97706]" />
+	</span>
+	<span>হ্যাপি কাস্টোমার</span>
+</Link>
 					</div>
 				</div>
 

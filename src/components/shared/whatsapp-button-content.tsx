@@ -1,7 +1,7 @@
 import { toBanglaDigits } from "@/lib/format";
 
-export const WHATSAPP_NUMBER_INTL = "8801XXXXXXXXX"; // Replace with active number (country code + digits)
-export const WHATSAPP_NUMBER_DISPLAY = "+880 1XXX-XXXXXX";
+export const WHATSAPP_NUMBER_INTL = "8801304649286"; // Replace with active number (country code + digits)
+export const WHATSAPP_NUMBER_DISPLAY = "+880 1304-649286";
 
 export function WhatsAppLogoIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (

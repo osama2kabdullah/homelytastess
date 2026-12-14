@@ -38,11 +38,6 @@ export const orderStatusEnum = pgEnum("order_status", [
   "cancelled",   // বাতিল (Cancelled)
 ]);
 
-export const deliveryZoneEnum = pgEnum("delivery_zone", [
-  "dhaka",
-  "outside",
-]);
-
 export const products = pgTable("products", {
   id: text("id").primaryKey(),
   slug: text("slug").notNull().unique(),
@@ -91,7 +86,6 @@ export const orders = pgTable("orders", {
   id: text("id").primaryKey(), // e.g., "GS-4829"
   customerName: text("customer_name").notNull(),
   phone: text("phone").notNull(),
-  deliveryZone: deliveryZoneEnum("delivery_zone").notNull().default("dhaka"),
   address: text("address").notNull(),
   customerNote: text("customer_note"),
   adminNote: text("admin_note"), // Courier tracking ID / call notes

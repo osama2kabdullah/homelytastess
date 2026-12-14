@@ -9,6 +9,7 @@ import type { Swiper as SwiperInstance } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/thumbs";
+
 import { Button } from "@/components/ui/button";
 
 export interface ProductGalleryImage {
@@ -21,8 +22,13 @@ interface ProductImageGalleryProps {
   className?: string;
 }
 
-export function ProductImageGallery({ images, className }: ProductImageGalleryProps) {
-  const [thumbnailSwiper, setThumbnailSwiper] = useState<SwiperInstance | null>(null);
+export function ProductImageGallery({
+  images,
+  className,
+}: ProductImageGalleryProps) {
+  const [thumbnailSwiper, setThumbnailSwiper] = useState<SwiperInstance | null>(
+    null
+  );
   const [activeIndex, setActiveIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
@@ -37,7 +43,10 @@ export function ProductImageGallery({ images, className }: ProductImageGalleryPr
       <Swiper
         modules={[Thumbs]}
         thumbs={{
-          swiper: thumbnailSwiper && !thumbnailSwiper.destroyed ? thumbnailSwiper : null,
+          swiper:
+            thumbnailSwiper && !thumbnailSwiper.destroyed
+              ? thumbnailSwiper
+              : null,
         }}
         onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
         className="aspect-square w-full overflow-hidden rounded-lg bg-muted"
@@ -47,7 +56,7 @@ export function ProductImageGallery({ images, className }: ProductImageGalleryPr
             <Button
               type="button"
               variant="ghost"
-              className="relative block size-full cursor-zoom-in h-auto rounded-none p-0"
+              className="relative block size-full h-auto cursor-zoom-in rounded-none p-0"
               onClick={() => setLightboxOpen(true)}
               aria-label={`View image ${index + 1} full screen`}
             >

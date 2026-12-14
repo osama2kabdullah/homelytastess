@@ -17,7 +17,7 @@ import { toBanglaDigits } from "@/lib/format";
 const NAV_LINKS = [
   { label: "শীতের গুড়", href: "/#winter-gur" },
   { label: "সকল পণ্য", href: "/products/all" },
-  { label: "কাজের ভিডিও", href: "/#our-process" },
+  // { label: "কাজের ভিডিও", href: "/#our-process" },
   { label: "ক্রেতাদের রিভিউ", href: "/#reviews" },
 ];
 

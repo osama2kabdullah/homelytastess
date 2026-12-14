@@ -46,7 +46,6 @@ async function OrdersLoader() {
     id: row.id,
     customerName: row.customerName,
     phone: row.phone,
-    deliveryZone: row.deliveryZone,
     address: row.address,
     customerNote: row.customerNote,
     adminNote: row.adminNote,
