@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -60,6 +60,12 @@ function CheckoutContent() {
     Boolean(directSlug)
   );
 
+  // Refs for scrolling to error and focusing invalid inputs
+  const errorRef = useRef<HTMLDivElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const phoneInputRef = useRef<HTMLInputElement>(null);
+  const addressInputRef = useRef<HTMLTextAreaElement>(null);
+
   useEffect(() => {
     let active = true;
     if (!directSlug) {
@@ -102,6 +108,16 @@ function CheckoutContent() {
     null
   );
 
+  // Scroll smoothly to the error alert whenever an error is triggered
+  useEffect(() => {
+    if (error && errorRef.current) {
+      errorRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+  }, [error]);
+
   const subtotal = useMemo(
     () =>
       checkoutItems.reduce(
@@ -114,12 +130,32 @@ function CheckoutContent() {
   const deliveryCharge = FIXED_DELIVERY_CHARGE;
   const grandTotal = subtotal + deliveryCharge;
 
+  const showErrorAndFocus = (
+    message: string,
+    inputRef?: React.RefObject<HTMLInputElement | HTMLTextAreaElement | null>
+  ) => {
+    setError(message);
+    if (inputRef?.current) {
+      // preventScroll: true lets errorRef.scrollIntoView handle the smooth scroll cleanly
+      inputRef.current.focus({ preventScroll: true });
+    }
+    // If the exact same error happens twice in a row, force scroll again
+    if (error === message && errorRef.current) {
+      errorRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
     if (typeof navigator !== "undefined" && !navigator.onLine) {
-      setError("আপনার ইন্টারনেট সংযোগ বিচ্ছিন্ন। সংযোগ চালু করে আবার চেষ্টা করুন।");
+      showErrorAndFocus(
+        "আপনার ইন্টারনেট সংযোগ বিচ্ছিন্ন। সংযোগ চালু করে আবার চেষ্টা করুন।"
+      );
       return;
     }
 
@@ -131,22 +167,28 @@ function CheckoutContent() {
     const trimmedAddress = address.trim();
 
     if (trimmedName.length < 2) {
-      setError("অনুগ্রহ করে আপনার পুরো নাম লিখুন।");
+      showErrorAndFocus("অনুগ্রহ করে আপনার পুরো নাম লিখুন।", nameInputRef);
       return;
     }
 
     if (!/^(\+?88)?01[3-9]\d{8}$/.test(cleanedPhone)) {
-      setError("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)।");
+      showErrorAndFocus(
+        "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX)।",
+        phoneInputRef
+      );
       return;
     }
 
     if (trimmedAddress.length < 8) {
-      setError("পূর্ণ ডেলিভারি ঠিকানা লিখুন (বাসা/রোড, থানা ও জেলা)।");
+      showErrorAndFocus(
+        "পূর্ণ ডেলিভারি ঠিকানা লিখুন (বাসা/রোড, থানা ও জেলা)।",
+        addressInputRef
+      );
       return;
     }
 
     if (checkoutItems.length === 0) {
-      setError("অর্ডার করার জন্য অন্তত একটি পণ্য নির্বাচন করুন।");
+      showErrorAndFocus("অর্ডার করার জন্য অন্তত একটি পণ্য নির্বাচন করুন।");
       return;
     }
 
@@ -184,8 +226,9 @@ function CheckoutContent() {
       setConfirmedOrder(order);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
-      // Only reached if client network drops mid-request
-      setError("ইন্টারনেট সংযোগে সমস্যা হয়েছে। সংযোগ যাচাই করে আবার চাপুন।");
+      showErrorAndFocus(
+        "ইন্টারনেট সংযোগে সমস্যা হয়েছে। সংযোগ যাচাই করে আবার চাপুন।"
+      );
     } finally {
       setSubmitting(false);
     }
@@ -213,7 +256,7 @@ function CheckoutContent() {
               ধন্যবাদ! অর্ডার গৃহীত হয়েছে
             </CardTitle>
 
-            <CardDescription className="max-w-md pt-1 text-sm leading-relaxed mx-auto">
+            <CardDescription className="mx-auto max-w-md pt-1 text-sm leading-relaxed">
               আমাদের প্রতিনিধি শীঘ্রই আপনার নম্বরে কল করে অর্ডারটি নিশ্চিত করবেন।
             </CardDescription>
 
@@ -392,14 +435,19 @@ function CheckoutContent() {
           </CardHeader>
 
           <CardContent className="space-y-5 px-4 pb-5 sm:px-6 sm:pb-6">
-            {error && (
-              <Alert variant="destructive" className="rounded-[8px] p-3.5">
-                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <AlertDescription className="text-sm font-medium leading-snug">
-                  {error}
-                </AlertDescription>
-              </Alert>
-            )}
+            <div ref={errorRef} className="scroll-mt-24">
+              {error && (
+                <Alert variant="destructive" className="rounded-[8px] p-3.5">
+                  <AlertCircle
+                    className="h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <AlertDescription className="text-sm font-medium leading-snug">
+                    {error}
+                  </AlertDescription>
+                </Alert>
+              )}
+            </div>
 
             <div className="space-y-2">
               <Label
@@ -410,6 +458,7 @@ function CheckoutContent() {
                 <span>আপনার নাম *</span>
               </Label>
               <Input
+                ref={nameInputRef}
                 id="customerName"
                 type="text"
                 autoComplete="name"
@@ -429,6 +478,7 @@ function CheckoutContent() {
                 <span>মোবাইল নম্বর *</span>
               </Label>
               <Input
+                ref={phoneInputRef}
                 id="customerPhone"
                 type="tel"
                 inputMode="tel"
@@ -449,6 +499,7 @@ function CheckoutContent() {
                 <span>পূর্ণ ঠিকানা *</span>
               </Label>
               <Textarea
+                ref={addressInputRef}
                 id="customerAddress"
                 rows={3}
                 autoComplete="street-address"

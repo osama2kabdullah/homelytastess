@@ -174,7 +174,7 @@ export function ProductMediaGallery({
     <>
       {/* MOBILE GALLERY (< 1024px) */}
       <div className="lg:hidden">
-        {allMediaItems.length <= 2 ? (
+        {allMediaItems.length <= 1 ? (
           <div className="relative">
             <Swiper
               modules={[Navigation, Pagination]}
