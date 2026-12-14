@@ -86,7 +86,7 @@ export function ProductCard({ product }: ProductCardProps) {
                       aria-hidden="true"
                     />
                     <span className="truncate">
-                      {product.inStock ? "যোগ করুন" : "স্টক শেষ"}
+                      {product.inStock ? "Add to bag" : "Stock out"}
                     </span>
                   </>
                 )}

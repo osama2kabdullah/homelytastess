@@ -122,7 +122,7 @@ export function ProductForm({
                 id="unit"
                 name="unit"
                 defaultValue={initialData?.unit ?? "কেজি"}
-                placeholder="কেজি / জার / প্যাকেট"
+                placeholder="kg / jar / packet"
                 required
                 className="h-11 text-base"
               />

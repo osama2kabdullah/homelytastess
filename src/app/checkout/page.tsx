@@ -253,7 +253,7 @@ function CheckoutContent() {
             </div>
 
             <CardTitle className="mx-auto text-2xl font-bold leading-snug sm:text-3xl">
-              ধন্যবাদ! অর্ডার গৃহীত হয়েছে
+              Thanks! Order Received
             </CardTitle>
 
             <CardDescription className="mx-auto max-w-md pt-1 text-sm leading-relaxed">
@@ -265,7 +265,7 @@ function CheckoutContent() {
                 variant="secondary"
                 className="gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold"
               >
-                <span>অর্ডার আইডি:</span>
+                <span>Order ID:</span>
                 <span className="font-mono font-bold">
                   #{confirmedOrder.orderId}
                 </span>
@@ -279,7 +279,7 @@ function CheckoutContent() {
             <div className="grid grid-cols-1 gap-4 rounded-[10px] border border-border bg-muted/30 p-4 text-sm sm:grid-cols-2">
               <div className="space-y-0.5">
                 <p className="text-xs text-muted-foreground sm:text-sm">
-                  ক্রেতার নাম
+                  Full Name
                 </p>
                 <p className="font-semibold text-foreground">
                   {confirmedOrder.customerName}
@@ -287,7 +287,7 @@ function CheckoutContent() {
               </div>
               <div className="space-y-0.5">
                 <p className="text-xs text-muted-foreground sm:text-sm">
-                  মোবাইল নম্বর
+                  Mobile Number
                 </p>
                 <p className="font-semibold tabular-nums text-foreground">
                   {confirmedOrder.phone}
@@ -295,7 +295,7 @@ function CheckoutContent() {
               </div>
               <div className="space-y-0.5 sm:col-span-2">
                 <p className="text-xs text-muted-foreground sm:text-sm">
-                  ডেলিভারি ঠিকানা
+                  Delivery Address
                 </p>
                 <p className="font-semibold leading-relaxed text-foreground">
                   {confirmedOrder.address}
@@ -315,7 +315,7 @@ function CheckoutContent() {
 
             <div className="space-y-3">
               <h2 className="text-base font-bold text-foreground">
-                অর্ডার বিবরণ
+                Order Items ({confirmedOrder.items.length})
               </h2>
 
               <ul className="divide-y divide-border rounded-[10px] border border-border">
@@ -339,19 +339,19 @@ function CheckoutContent() {
 
               <div className="space-y-2 pt-2 text-sm">
                 <div className="flex justify-between text-muted-foreground">
-                  <span>পণ্যের মূল্য</span>
+                  <span>Subtotal</span>
                   <span className="tabular-nums">
                     {formatBDT(confirmedOrder.subtotal)}
                   </span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
-                  <span>ডেলিভারি চার্জ</span>
+                  <span>Delivery Charge</span>
                   <span className="tabular-nums">
                     {formatBDT(confirmedOrder.deliveryCharge)}
                   </span>
                 </div>
                 <div className="flex justify-between border-t border-border pt-2.5 text-base font-bold text-foreground">
-                  <span>সর্বমোট (ক্যাশ অন ডেলিভারি)</span>
+                  <span>Total (ক্যাশ অন ডেলিভারি)</span>
                   <span className="tabular-nums">
                     {formatBDT(confirmedOrder.total)}
                   </span>
@@ -366,7 +366,7 @@ function CheckoutContent() {
                 size="lg"
                 className="h-11 w-full rounded-[8px] px-6 text-sm font-semibold sm:w-auto"
               >
-                আরও পণ্য দেখুন
+                Order More
               </Button>
             </div>
           </CardContent>
@@ -409,17 +409,8 @@ function CheckoutContent() {
           className="h-10 gap-2 rounded-[8px] px-2.5 text-sm font-medium text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>{directSlug ? "পণ্যে ফিরে যান" : "ব্যাগে ফিরে যান"}</span>
+          <span>{directSlug ? "Back" : "Back"}</span>
         </Button>
-      </div>
-
-      <div className="mb-6 space-y-1.5">
-        <h1 className="text-2xl font-bold leading-snug text-foreground sm:text-3xl">
-          অর্ডার সম্পন্ন করুন
-        </h1>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          কোনো অগ্রিম পেমেন্ট ছাড়াই ক্যাশ অন ডেলিভারিতে অর্ডার কনফার্ম করুন।
-        </p>
       </div>
 
       <form
@@ -430,7 +421,7 @@ function CheckoutContent() {
         <Card className="rounded-[12px] lg:col-span-7">
           <CardHeader className="px-4 pt-5 pb-3 sm:px-6 sm:pt-6">
             <CardTitle className="text-base font-bold sm:text-lg">
-              ডেলিভারি তথ্য দিন
+              Delivery Information
             </CardTitle>
           </CardHeader>
 
@@ -455,7 +446,7 @@ function CheckoutContent() {
                 className="flex items-center gap-1.5 text-sm font-semibold"
               >
                 <User className="h-4 w-4 text-muted-foreground" />
-                <span>আপনার নাম *</span>
+                <span>Full Name *</span>
               </Label>
               <Input
                 ref={nameInputRef}
@@ -475,7 +466,7 @@ function CheckoutContent() {
                 className="flex items-center gap-1.5 text-sm font-semibold"
               >
                 <Phone className="h-4 w-4 text-muted-foreground" />
-                <span>মোবাইল নম্বর *</span>
+                <span>Phone Number *</span>
               </Label>
               <Input
                 ref={phoneInputRef}
@@ -496,7 +487,7 @@ function CheckoutContent() {
                 className="flex items-center gap-1.5 text-sm font-semibold"
               >
                 <MapPin className="h-4 w-4 text-muted-foreground" />
-                <span>পূর্ণ ঠিকানা *</span>
+                <span>Full Delivery Address *</span>
               </Label>
               <Textarea
                 ref={addressInputRef}
@@ -516,7 +507,7 @@ function CheckoutContent() {
                 htmlFor="orderNote"
                 className="block text-sm font-semibold"
               >
-                বিশেষ নির্দেশনা (ঐচ্ছিক)
+                Order Notes (optional)
               </Label>
               <Input
                 id="orderNote"
@@ -534,7 +525,7 @@ function CheckoutContent() {
           <Card className="rounded-[12px] bg-muted/30">
             <CardHeader className="px-4 pt-5 pb-3 sm:px-6 sm:pt-6">
               <CardTitle className="text-base font-bold sm:text-lg">
-                আপনার অর্ডার তালিকা
+                Review Your Order
               </CardTitle>
             </CardHeader>
 
@@ -574,14 +565,14 @@ function CheckoutContent() {
 
               <div className="space-y-2.5 text-sm">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-muted-foreground">পণ্যের মোট মূল্য</span>
+                  <span className="text-muted-foreground">Subtotal</span>
                   <span className="font-medium tabular-nums text-foreground">
                     {formatBDT(subtotal)}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-muted-foreground">ডেলিভারি চার্জ</span>
+                  <span className="text-muted-foreground">Delivery Charge</span>
                   <span className="shrink-0 font-medium tabular-nums text-foreground">
                     {formatBDT(deliveryCharge)}
                   </span>
@@ -592,7 +583,7 @@ function CheckoutContent() {
 
               <div className="flex items-center justify-between gap-2">
                 <span className="text-base font-bold text-foreground">
-                  সর্বমোট পরিশোধযোগ্য
+                  Payeble
                 </span>
                 <span className="text-xl font-bold tabular-nums text-foreground">
                   {formatBDT(grandTotal)}
@@ -621,8 +612,8 @@ function CheckoutContent() {
                 />
                 <span>
                   {submitting
-                    ? "অর্ডার কনফার্ম হচ্ছে..."
-                    : `অর্ডার কনফার্ম করুন (${formatBDT(grandTotal)})`}
+                    ? "Order Placing..."
+                    : `Place Order (${formatBDT(grandTotal)})`}
                 </span>
               </Button>
             </CardContent>

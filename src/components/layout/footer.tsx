@@ -16,10 +16,10 @@ import {
 } from "@/components/shared/whatsapp-button-content";
 
 const QUICK_LINKS = [
-  { label: "শীতের খাঁটি গুড়", href: "/#winter-gur" },
-  { label: "সকল পণ্য", href: "/products/all" },
+  { label: "শীতের গুড়", href: "/#winter-gur" },
+  { label: "All Products", href: "/products/all" },
   // { label: "কাজের রিল ভিডিও", href: "/#our-process" },
-  { label: "ক্রেতাদের রিভিউ", href: "/#reviews" },
+  { label: "Reviews", href: "/#reviews" },
 ];
 
 const FACEBOOK_PAGE_URL = "https://www.facebook.com/homelytastess/"; // Replace with your ঘরোয়া স্বাদ Facebook page URL
@@ -59,7 +59,7 @@ export function Footer() {
 
           {/* 2. Quick Links */}
           <div className="space-y-3 lg:col-span-3">
-            <h2 className="text-sm font-semibold text-foreground">লিংক</h2>
+            <h2 className="text-sm font-semibold text-foreground">Link</h2>
             <ul className="space-y-1.5 text-sm">
               {QUICK_LINKS.map((item) => (
                 <li key={item.href}>
@@ -77,7 +77,7 @@ export function Footer() {
           {/* 3. Direct Contact & Store Info */}
           <div className="space-y-3 sm:col-span-2 lg:col-span-4">
             <h2 className="text-sm font-semibold text-foreground">
-              সরাসরি যোগাযোগ
+              Information
             </h2>
 
             <div className="space-y-1.5 text-xs text-muted-foreground sm:text-sm">
@@ -86,7 +86,7 @@ export function Footer() {
                   className="h-4 w-4 shrink-0 text-foreground"
                   aria-hidden="true"
                 />
-                <span>রাজশাহী, বাংলাদেশ</span>
+                <span>Rajshahi, Bangladesh</span>
               </p>
               <p className="flex items-center gap-2">
                 <Clock
@@ -148,13 +148,13 @@ export function Footer() {
 
         <Separator className="mt-8 sm:mt-10" />
 
-        <div className="flex flex-col items-start justify-between gap-3 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
-          <p className="tabular-nums">© ২০২৬ ঘরোয়া স্বাদ। সর্বস্বত্ব সংরক্ষিত।</p>
+        <div className="flex flex-col items-center justify-center gap-3 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
+          <p className="tabular-nums text-center">© ২০২৬ ঘরোয়া স্বাদ। সর্বস্বত্ব সংরক্ষিত।</p>
 
-          <p>
+          {/* <p>
             Developed by{" "}
             <span className="font-medium text-foreground">Osama Abdullah</span>
-          </p>
+          </p> */}
         </div>
       </div>
     </footer>

@@ -126,7 +126,7 @@ export function ProductsCatalogClient({
         </div>
 
         <p className="text-xs text-muted-foreground tabular-nums sm:text-sm">
-          মোট {toBanglaDigits(filteredProducts.length)}টি পণ্য
+          {filteredProducts.length} Products
         </p>
       </div>
 
@@ -135,7 +135,7 @@ export function ProductsCatalogClient({
         <ProductGrid products={paginatedProducts} />
       ) : (
         <div className="p-8 text-center text-sm text-muted-foreground">
-          এই ক্যাটাগরিতে বর্তমানে কোনো পণ্য নেই।
+          No Products
         </div>
       )}
 
@@ -154,7 +154,7 @@ export function ProductsCatalogClient({
             className="h-9 rounded-[8px] px-3 text-xs sm:text-sm"
           >
             <ChevronLeft className="mr-1 h-4 w-4" aria-hidden="true" />
-            <span>আগে</span>
+            <span>Previous</span>
           </Button>
 
           <div className="flex items-center gap-1.5">
@@ -170,7 +170,7 @@ export function ProductsCatalogClient({
                   onClick={() => handlePageChange(page)}
                   className="h-9 min-w-9 rounded-[8px] px-2.5 text-xs font-medium tabular-nums sm:text-sm"
                 >
-                  {toBanglaDigits(page)}
+                  {page}
                 </Button>
               );
             })}
@@ -184,7 +184,7 @@ export function ProductsCatalogClient({
             onClick={() => handlePageChange(safePage + 1)}
             className="h-9 rounded-[8px] px-3 text-xs sm:text-sm"
           >
-            <span>পরে</span>
+            <span>Next</span>
             <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
           </Button>
         </nav>

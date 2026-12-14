@@ -97,7 +97,7 @@ export function StorefrontHero() {
 		<Star className="h-4 w-4 fill-[#D97706]" />
 		<Star className="h-4 w-4 fill-[#D97706]" />
 	</span>
-	<span>হ্যাপি কাস্টোমার</span>
+	<span>Happy Customer</span>
 </Link>
 					</div>
 				</div>

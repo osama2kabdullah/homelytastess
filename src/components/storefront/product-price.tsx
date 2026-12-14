@@ -52,7 +52,7 @@ export function ProductPrice({
         )}
       </div>
 
-      {reviewCount && reviewCount > 0 && (
+      {/* {reviewCount && reviewCount > 0 && (
         <button
           type="button"
           onClick={handleScrollToReviews}
@@ -70,7 +70,7 @@ export function ProductPrice({
           </span>
           <span className="ml-0.5">({toBanglaDigits(reviewCount)})</span>
         </button>
-      )}
+      )} */}
     </div>
   );
 }

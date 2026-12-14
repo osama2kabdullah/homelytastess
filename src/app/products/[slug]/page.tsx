@@ -79,7 +79,7 @@ async function ProductDetailContent({
       <SingleProductClient product={product} />
 
       <section className="mx-auto max-w-[1320px] border-t border-border px-3 py-10 sm:px-6 sm:py-12 md:py-16">
-        <SectionHeading title="আরও কিছু পণ্য দেখতে পারেন" />
+        <SectionHeading title="Related Products" />
         <ProductGrid products={relatedProducts} />
       </section>
     </>

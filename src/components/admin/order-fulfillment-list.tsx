@@ -199,7 +199,7 @@ export function OrderFulfillmentList({
             অর্ডার ব্যবস্থাপনা
           </h1>
           <p className="text-xs text-muted-foreground sm:text-sm">
-            মোট {toBanglaDigits(orders.length)}টি অর্ডার · নতুন{" "}
+            Total {toBanglaDigits(orders.length)}টি অর্ডার · নতুন{" "}
             {toBanglaDigits(counts.pending ?? 0)}টি
           </p>
         </div>

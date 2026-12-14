@@ -43,7 +43,7 @@ const inter = Inter({
 
 const NAV_ITEMS = [
   { href: "/admin/orders", label: "অর্ডারসমূহ", icon: ShoppingBag, exact: false },
-  { href: "/admin", label: "সকল পণ্য", icon: Package, exact: true },
+  { href: "/admin", label: "All Products", icon: Package, exact: true },
   {
     href: "/admin/products/new",
     label: "নতুন পণ্য যোগ",

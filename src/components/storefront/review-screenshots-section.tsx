@@ -243,7 +243,7 @@ export function ReviewScreenshotsSection() {
               onClick={() => setExpanded(true)}
               className="h-11 rounded-[8px] border-border bg-background px-6 text-sm font-medium text-foreground shadow-[0_14px_34px_rgba(0,0,0,0.14)] transition-colors duration-150 hover:bg-muted"
             >
-              <span>আরও রিভিউ দেখুন</span>
+              <span>View more</span>
               <ChevronDown className="ml-1.5 h-4 w-4" aria-hidden="true" />
             </Button>
           ) : (
@@ -254,7 +254,7 @@ export function ReviewScreenshotsSection() {
               onClick={() => setExpanded(false)}
               className="mt-5 h-11 rounded-[8px] border-border bg-background px-6 text-sm font-medium text-foreground shadow-[0_6px_16px_rgba(0,0,0,0.08)] transition-colors duration-150 hover:bg-muted"
             >
-              <span>কম করে দেখুন</span>
+              <span>View Less</span>
               <ChevronUp className="ml-1.5 h-4 w-4" aria-hidden="true" />
             </Button>
           )}

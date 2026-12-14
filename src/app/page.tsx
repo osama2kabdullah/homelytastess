@@ -43,14 +43,14 @@ async function StorefrontCatalogSections() {
         id="all-products"
         className="mx-auto max-w-[1320px] border-t border-border px-4 py-12 sm:px-6 md:py-16"
       >
-        <SectionHeading title="হোমমেড পন্যসমূহ" />
+        <SectionHeading title="Others" />
         <ProductGrid products={homeMadeProducts} />
         <div className="mt-8 flex justify-center">
           <Button
             nativeButton={false}
             render={<Link href="/products/all" />}
           >
-            সব প্রডাক্ট দেখুন
+            View All
           </Button>
         </div>
       </section>

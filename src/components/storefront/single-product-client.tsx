@@ -105,7 +105,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
           className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-2 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>সকল পণ্য দেখুন</span>
+          <span>View All</span>
         </Link>
       </div>
 
@@ -147,7 +147,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
           {/* Quantity & Subtotal */}
           <div className="flex items-center justify-between gap-4 rounded-[10px] border border-border bg-muted/40 px-4 py-3">
             <span className="text-xs font-semibold text-foreground sm:text-sm">
-              পরিমাণ ({product.unit})
+              Quantity ({product.unit})
             </span>
 
             <div className="flex items-center gap-2.5">
@@ -198,7 +198,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
               className="h-11 w-full rounded-[8px] text-sm font-medium"
             >
               <Zap className="mr-1.5 h-4 w-4" aria-hidden="true" />
-              <span>{product.inStock ? "এখনই অর্ডার করুন" : "স্টক শেষ"}</span>
+              <span>{product.inStock ? "Purchase Now" : "Stock out"}</span>
             </Button>
 
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -226,7 +226,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
                       className="mr-1.5 h-4 w-4"
                       aria-hidden="true"
                     />
-                    <span>ব্যাগে যোগ করুন</span>
+                    <span>Add to bag</span>
                   </>
                 )}
               </Button>

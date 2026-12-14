@@ -40,7 +40,7 @@ export default function CartPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-            মোট {toBanglaDigits(totalItems)}টি আইটেম
+            Bag ({totalItems})
           </h1>
         </div>
 
@@ -49,7 +49,7 @@ export default function CartPage() {
           className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>আরও পণ্য যোগ করুন</span>
+          <span>Add more</span>
         </Link>
       </div>
 
@@ -62,19 +62,15 @@ export default function CartPage() {
             />
           </div>
           <h2 className="text-lg font-bold text-foreground">
-            আপনার ব্যাগে এখনো কোনো পণ্য নেই
+            Your bag is empty
           </h2>
-          <p className="mt-1 max-w-md text-xs text-muted-foreground sm:text-sm">
-            আমাদের খাঁটি খেজুরের গুড়, ঘরোয়া আচার ও কুমড়োবড়ি দেখে পছন্দের পণ্যটি
-            যোগ করুন।
-          </p>
           <Button
             nativeButton={false}
             render={<Link href="/products/all" />}
             size="lg"
             className="mt-5 h-10 rounded-[8px] px-5 text-sm"
           >
-            সকল পণ্য দেখুন
+            View All Products
           </Button>
         </div>
       ) : (
@@ -168,7 +164,7 @@ export default function CartPage() {
                 onClick={clearCart}
                 className="text-xs text-muted-foreground hover:text-destructive"
               >
-                সম্পূর্ণ ব্যাগ খালি করুন
+                Clear All
               </Button>
             </div>
           </div>
@@ -176,20 +172,20 @@ export default function CartPage() {
           {/* Right: Order Summary Card */}
           <aside className="space-y-4 rounded-[10px] border border-border bg-muted/30 p-4 sm:p-5 lg:sticky lg:top-20 lg:col-span-4">
             <h2 className="text-base font-bold text-foreground sm:text-lg">
-              অর্ডার হিসাব
+              Order summery
             </h2>
 
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">
-                  পণ্যের মূল্য ({toBanglaDigits(totalItems)}টি)
+                  Subtotal
                 </span>
                 <span className="font-medium text-foreground tabular-nums">
                   {formatBDT(subtotal)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-muted-foreground">ডেলিভারি চার্জ</span>
+                <span className="text-muted-foreground">Delivery Charge</span>
                 <span className="text-xs text-muted-foreground">
                   চেকআউটে যুক্ত হবে
                 </span>
@@ -200,7 +196,7 @@ export default function CartPage() {
 
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold text-foreground">
-                সর্বমোট (ডেলিভারি ছাড়া)
+                Total (ডেলিভারি ছাড়া)
               </span>
               <span className="text-xl font-bold text-foreground tabular-nums">
                 {formatBDT(subtotal)}
@@ -213,7 +209,7 @@ export default function CartPage() {
               size="lg"
               className="h-11 w-full rounded-[8px] text-sm font-medium"
             >
-              <span>চেকআউটে এগিয়ে যান</span>
+              <span>Checkout</span>
               <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
             </Button>
           </aside>

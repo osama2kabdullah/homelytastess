@@ -52,10 +52,10 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold sm:text-2xl">পণ্য তালিকা</h1>
+          <h1 className="text-xl font-bold sm:text-2xl">Products</h1>
           <p className="text-xs text-muted-foreground sm:text-sm">
-            মোট {toBanglaDigits(totalCount)}টি পণ্য · পৃষ্ঠা{" "}
-            {toBanglaDigits(currentPage)} / {toBanglaDigits(totalPages)}
+            Total products {totalCount} · Page{" "}
+            {currentPage} / {totalPages}
           </p>
         </div>
 
@@ -66,7 +66,7 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
           className="h-10 gap-1.5 rounded-[8px] px-4 text-xs font-medium sm:text-sm"
         >
           <PlusCircle className="h-4 w-4" aria-hidden="true" />
-          <span>নতুন পণ্য যোগ করুন</span>
+          <span>Add new</span>
         </Button>
       </div>
 

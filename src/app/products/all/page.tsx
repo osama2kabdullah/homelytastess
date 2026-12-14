@@ -5,7 +5,7 @@ import { ProductsCatalogClient } from "@/components/storefront/products-catalog-
 import { getAllStorefrontProducts } from "@/lib/storefront-data";
 
 export const metadata: Metadata = {
-  title: "সকল পণ্য | ঘরোয়া স্বাদ",
+  title: "All products | ঘরোয়া স্বাদ",
   description:
     "খেজুরের গুড়, আচার, আমসত্ত্ব, নুডুলস ও কুমড়োবড়িসহ ঘরোয়া স্বাদের সকল পণ্য।",
 };
@@ -18,7 +18,7 @@ async function AllProductsCatalogSection() {
 export default function AllProductsPage() {
   return (
     <main className="mx-auto min-h-screen max-w-[1320px] bg-background px-3 py-8 text-foreground sm:px-6 sm:py-10 md:py-12">
-      <SectionHeading title="সকল পণ্য" />
+      <SectionHeading title="All Products" />
       <Suspense
         fallback={
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">

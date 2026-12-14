@@ -30,7 +30,7 @@ async function NewProductContent() {
         </Link>
       </div>
 
-      <h1 className="text-xl font-bold sm:text-2xl">নতুন পণ্য যোগ করুন</h1>
+      <h1 className="text-xl font-bold sm:text-2xl">Add new</h1>
       <ProductForm mode="create" />
     </div>
   );

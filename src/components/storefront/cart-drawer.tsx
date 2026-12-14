@@ -65,7 +65,7 @@ export function CartDrawer() {
           <div className="flex items-center gap-2">
             <ShoppingBag className="h-4 w-4 text-foreground" aria-hidden="true" />
             <h2 className="text-base font-bold text-foreground">
-              ব্যাগ ({toBanglaDigits(totalItems)})
+              Bag ({toBanglaDigits(totalItems)})
             </h2>
           </div>
 
@@ -91,7 +91,7 @@ export function CartDrawer() {
               </div>
               <div className="space-y-1">
                 <p className="text-base font-semibold text-foreground">
-                  আপনার ব্যাগ এখন খালি
+                  Your bag is empty
                 </p>
               </div>
               <Button
@@ -189,14 +189,11 @@ export function CartDrawer() {
         {items.length > 0 && (
           <div className="space-y-3 border-t border-border bg-muted/30 p-4">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-muted-foreground">পণ্যের মোট মূল্য:</span>
+              <span className="text-muted-foreground">Subtotal:</span>
               <span className="text-lg font-bold text-foreground tabular-nums">
                 {formatBDT(subtotal)}
               </span>
             </div>
-            <p className="text-[11px] text-muted-foreground">
-              ডেলিভারি চার্জ পরবর্তী ধাপে এলাকা অনুযায়ী যুক্ত হবে।
-            </p>
 
             <div className="space-y-2">
               <Button
@@ -205,7 +202,7 @@ export function CartDrawer() {
                 size="lg"
                 className="h-11 w-full rounded-[8px] text-sm font-medium"
               >
-                <span>অর্ডার সম্পন্ন করুন</span>
+                <span>Complete Order</span>
                 <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
               </Button>
 
@@ -216,7 +213,7 @@ export function CartDrawer() {
                 size="sm"
                 className="h-9 w-full rounded-[8px] text-xs font-medium"
               >
-                সম্পূর্ণ ব্যাগ দেখুন
+                View bag
               </Button>
             </div>
           </div>

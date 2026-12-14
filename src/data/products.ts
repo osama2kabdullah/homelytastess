@@ -6,7 +6,7 @@ export interface CategoryFilterOption {
 }
 
 export const CATEGORY_FILTERS: CategoryFilterOption[] = [
-  { value: "all", label: "সব পণ্য" },
+  { value: "all", label: "All products" },
   { value: "gur", label: "খেজুরের গুড়" },
   { value: "achar", label: "আচার ও আমসত্ত্ব" },
   { value: "kumro-bori", label: "কুমড়োবড়ি" },

@@ -16,9 +16,9 @@ import { toBanglaDigits } from "@/lib/format";
 
 const NAV_LINKS = [
   { label: "শীতের গুড়", href: "/#winter-gur" },
-  { label: "সকল পণ্য", href: "/products/all" },
+  { label: "All Products", href: "/products/all" },
   // { label: "কাজের ভিডিও", href: "/#our-process" },
-  { label: "ক্রেতাদের রিভিউ", href: "/#reviews" },
+  { label: "Reviews", href: "/#reviews" },
 ];
 
 const WHATSAPP_NUMBER_INTL = "8801XXXXXXXXX"; // Replace with your active WhatsApp number
