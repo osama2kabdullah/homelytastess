@@ -209,7 +209,7 @@ export function ProductForm({
                 rows={2}
                 defaultValue={defaultGallery}
                 placeholder="/images/patali-catagory.jpg"
-                className="min-h-16 font-mono text-xs sm:text-sm"
+                className="min-h-16 font-mono text-md sm:text-sm"
               />
             </div>
 
@@ -221,7 +221,7 @@ export function ProductForm({
                 rows={2}
                 defaultValue={defaultReviews}
                 placeholder="/images/reviews/review-01.jpg"
-                className="min-h-16 font-mono text-xs sm:text-sm"
+                className="min-h-16 font-mono text-md sm:text-sm"
               />
             </div>
           </div>
@@ -236,7 +236,7 @@ export function ProductForm({
               rows={2}
               defaultValue={defaultVideos}
               placeholder="https://www.facebook.com/reel/123456 | /videos/gallery-reels/thumbnails/reel-1.jpg"
-              className="min-h-16 font-mono text-xs sm:text-sm"
+              className="min-h-16 font-mono text-md sm:text-sm"
             />
           </div>
 
@@ -286,7 +286,7 @@ export function ProductForm({
                 variant="outline"
                 disabled={pending || deleting}
                 onClick={() => setConfirmDelete(true)}
-                className="h-11 rounded-[8px] border-destructive/40 px-3 text-xs font-medium text-destructive hover:bg-destructive/10 hover:text-destructive sm:px-4 sm:text-sm"
+                className="h-11 rounded-[8px] border-destructive/40 px-3 text-md font-medium text-destructive hover:bg-destructive/10 hover:text-destructive sm:px-4 sm:text-sm"
               >
                 <Trash2 className="mr-1.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>পণ্য ডিলিট করুন</span>
@@ -306,7 +306,7 @@ export function ProductForm({
                   type="submit"
                   variant="destructive"
                   disabled={deleting}
-                  className="h-11 rounded-[8px] px-3 text-xs font-medium sm:px-4 sm:text-sm"
+                  className="h-11 rounded-[8px] px-3 text-md font-medium sm:px-4 sm:text-sm"
                 >
                   {deleting ? "ডিলিট হচ্ছে..." : "নিশ্চিত ডিলিট"}
                 </Button>
@@ -315,7 +315,7 @@ export function ProductForm({
                   variant="outline"
                   disabled={deleting}
                   onClick={() => setConfirmDelete(false)}
-                  className="h-11 rounded-[8px] px-3 text-xs font-medium sm:text-sm"
+                  className="h-11 rounded-[8px] px-3 text-md font-medium sm:text-sm"
                 >
                   বাতিল
                 </Button>
@@ -329,7 +329,7 @@ export function ProductForm({
             type="submit"
             form="product-form"
             disabled={pending || deleting}
-            className="h-11 rounded-[8px] px-4 text-xs font-medium sm:px-6 sm:text-sm"
+            className="h-11 rounded-[8px] px-4 text-md font-medium sm:px-6 sm:text-sm"
           >
             {pending
               ? "সেভ হচ্ছে..."

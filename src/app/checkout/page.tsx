@@ -278,7 +278,7 @@ function CheckoutContent() {
 
             <div className="grid grid-cols-1 gap-4 rounded-[10px] border border-border bg-muted/30 p-4 text-sm sm:grid-cols-2">
               <div className="space-y-0.5">
-                <p className="text-xs text-muted-foreground sm:text-sm">
+                <p className="text-md text-muted-foreground sm:text-sm">
                   Full Name
                 </p>
                 <p className="font-semibold text-foreground">
@@ -286,7 +286,7 @@ function CheckoutContent() {
                 </p>
               </div>
               <div className="space-y-0.5">
-                <p className="text-xs text-muted-foreground sm:text-sm">
+                <p className="text-md text-muted-foreground sm:text-sm">
                   Mobile Number
                 </p>
                 <p className="font-semibold tabular-nums text-foreground">
@@ -294,7 +294,7 @@ function CheckoutContent() {
                 </p>
               </div>
               <div className="space-y-0.5 sm:col-span-2">
-                <p className="text-xs text-muted-foreground sm:text-sm">
+                <p className="text-md text-muted-foreground sm:text-sm">
                   Delivery Address
                 </p>
                 <p className="font-semibold leading-relaxed text-foreground">
@@ -303,7 +303,7 @@ function CheckoutContent() {
               </div>
               {confirmedOrder.note && (
                 <div className="space-y-0.5 sm:col-span-2">
-                  <p className="text-xs text-muted-foreground sm:text-sm">
+                  <p className="text-md text-muted-foreground sm:text-sm">
                     বিশেষ নির্দেশনা
                   </p>
                   <p className="font-medium leading-relaxed text-foreground">
@@ -549,7 +549,7 @@ function CheckoutContent() {
                       <p className="truncate text-sm font-semibold text-foreground">
                         {item.name}
                       </p>
-                      <p className="text-xs tabular-nums text-muted-foreground sm:text-sm">
+                      <p className="text-md tabular-nums text-muted-foreground sm:text-sm">
                         {formatBDT(item.price)} × {toBanglaDigits(item.quantity)}{" "}
                         {item.unit}
                       </p>

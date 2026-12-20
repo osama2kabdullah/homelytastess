@@ -53,7 +53,7 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold sm:text-2xl">Products</h1>
-          <p className="text-xs text-muted-foreground sm:text-sm">
+          <p className="text-md text-muted-foreground sm:text-sm">
             Total products {totalCount} · Page{" "}
             {currentPage} / {totalPages}
           </p>
@@ -63,7 +63,7 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
           render={<Link href="/admin/products/new" />}
           size="sm"
           nativeButton={false}
-          className="h-10 gap-1.5 rounded-[8px] px-4 text-xs font-medium sm:text-sm"
+          className="h-10 gap-1.5 rounded-[8px] px-4 text-md font-medium sm:text-sm"
         >
           <PlusCircle className="h-4 w-4" aria-hidden="true" />
           <span>Add new</span>
@@ -102,7 +102,7 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
                             {item.inStock ? "স্টকে আছে" : "স্টক শেষ"}
                           </Badge>
                         </div>
-                        <p className="text-xs text-muted-foreground tabular-nums">
+                        <p className="text-md text-muted-foreground tabular-nums">
                           {formatBDT(item.price)} / {item.unit} · {item.category}
                         </p>
                         <div className="flex items-center gap-2 pt-1.5">
@@ -110,7 +110,7 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
                             variant="outline"
                             size="sm"
                             nativeButton={false}
-                            className="h-9 flex-1 rounded-[8px] px-2 text-xs font-medium"
+                            className="h-9 flex-1 rounded-[8px] px-2 text-md font-medium"
                           >
                             এডিট করুন
                           </Button>
@@ -152,7 +152,7 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
                           </div>
                           <div>
                             <p className="font-semibold">{item.name}</p>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-md text-muted-foreground">
                               {item.status === "archived"
                                 ? "আর্কাইভ করা"
                                 : item.slug}
@@ -204,7 +204,7 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
               variant="outline"
               size="sm"
               nativeButton={false}
-              className="h-10 rounded-[8px] px-3 text-xs sm:text-sm"
+              className="h-10 rounded-[8px] px-3 text-md sm:text-sm"
             >
               <ChevronLeft className="mr-1 h-4 w-4" aria-hidden="true" />
               <span>আগে</span>
@@ -215,7 +215,7 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
               variant="outline"
               size="sm"
               disabled
-              className="h-10 rounded-[8px] px-3 text-xs sm:text-sm"
+              className="h-10 rounded-[8px] px-3 text-md sm:text-sm"
             >
               <ChevronLeft className="mr-1 h-4 w-4" aria-hidden="true" />
               <span>আগে</span>
@@ -230,7 +230,7 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
                 variant={p === currentPage ? "default" : "outline"}
                 size="sm"
                 nativeButton={false}
-                className="h-10 min-w-10 rounded-[8px] px-2.5 text-xs font-medium tabular-nums sm:text-sm"
+                className="h-10 min-w-10 rounded-[8px] px-2.5 text-md font-medium tabular-nums sm:text-sm"
               >
                 {toBanglaDigits(p)}
               </Button>
@@ -243,7 +243,7 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
               variant="outline"
               size="sm"
               nativeButton={false}
-              className="h-10 rounded-[8px] px-3 text-xs sm:text-sm"
+              className="h-10 rounded-[8px] px-3 text-md sm:text-sm"
             >
               <span>পরের</span>
               <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
@@ -254,7 +254,7 @@ async function AdminProductsContent({ searchParams }: AdminPageProps) {
               variant="outline"
               size="sm"
               disabled
-              className="h-10 rounded-[8px] px-3 text-xs sm:text-sm"
+              className="h-10 rounded-[8px] px-3 text-md sm:text-sm"
             >
               <span>পরের</span>
               <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />

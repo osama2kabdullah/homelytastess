@@ -102,7 +102,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
       <div className="mb-4 sm:mb-6">
         <Link
           href="/products/all"
-          className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-2 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
+          className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-2 text-md font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>View All</span>
@@ -146,7 +146,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
 
           {/* Quantity & Subtotal */}
           <div className="flex items-center justify-between gap-4 rounded-[10px] border border-border bg-muted/40 px-4 py-3">
-            <span className="text-xs font-semibold text-foreground sm:text-sm">
+            <span className="text-md font-semibold text-foreground sm:text-sm">
               Quantity ({product.unit})
             </span>
 
@@ -243,7 +243,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
                 variant="outline"
                 size="lg"
                 nativeButton={false}
-                className="h-11 w-full justify-center gap-2 rounded-[8px] text-xs font-medium sm:text-sm"
+                className="h-11 w-full justify-center gap-2 rounded-[8px] text-md font-medium sm:text-sm"
               >
                 <WhatsAppLogoIcon className="h-4 w-4 shrink-0" />
                 <WhatsAppNumberText />
@@ -254,7 +254,7 @@ export function SingleProductClient({ product }: SingleProductClientProps) {
           <Separator />
 
           {/* Short Trust & Homemade Assurance */}
-          <ul className="space-y-2 text-xs text-muted-foreground sm:text-sm">
+          <ul className="space-y-2 text-md text-muted-foreground sm:text-sm">
             <li className="flex items-center gap-2">
               <Check
                 className="h-4 w-4 shrink-0 text-success"

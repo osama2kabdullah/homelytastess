@@ -46,7 +46,7 @@ export default function CartPage() {
 
         <Link
           href="/products/all"
-          className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:text-sm"
+          className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-2.5 text-md font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:text-sm"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Add more</span>
@@ -104,7 +104,7 @@ export default function CartPage() {
                       >
                         {item.name}
                       </Link>
-                      <p className="mt-0.5 text-xs text-muted-foreground tabular-nums sm:text-sm">
+                      <p className="mt-0.5 text-md text-muted-foreground tabular-nums sm:text-sm">
                         দর: {formatBDT(item.price)} / {item.unit}
                       </p>
                     </div>
@@ -162,7 +162,7 @@ export default function CartPage() {
                 variant="ghost"
                 size="sm"
                 onClick={clearCart}
-                className="text-xs text-muted-foreground hover:text-destructive"
+                className="text-md text-muted-foreground hover:text-destructive"
               >
                 Clear All
               </Button>
@@ -186,7 +186,7 @@ export default function CartPage() {
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Delivery Charge</span>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-md text-muted-foreground">
                   চেকআউটে যুক্ত হবে
                 </span>
               </div>

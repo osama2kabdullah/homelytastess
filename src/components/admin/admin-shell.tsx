@@ -99,7 +99,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           href="/"
           target="_blank"
           onClick={onNavigate}
-          className="flex h-10 items-center gap-3 rounded-[8px] px-3 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="flex h-10 items-center gap-3 rounded-[8px] px-3 text-md font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
         >
           <Store className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>স্টোরফ্রন্ট দেখুন</span>
@@ -183,7 +183,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               variant="outline"
               size="sm"
               nativeButton={false}
-              className="h-10 gap-1.5 rounded-[8px] px-3 text-xs font-medium sm:text-sm"
+              className="h-10 gap-1.5 rounded-[8px] px-3 text-md font-medium sm:text-sm"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span>অর্ডার</span>
@@ -193,7 +193,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               render={<Link href="/admin/products/new" />}
               size="sm"
               nativeButton={false}
-              className="h-10 gap-1.5 rounded-[8px] px-3 text-xs font-medium sm:text-sm"
+              className="h-10 gap-1.5 rounded-[8px] px-3 text-md font-medium sm:text-sm"
             >
               <PlusCircle className="h-4 w-4" aria-hidden="true" />
               <span>নতুন পণ্য</span>
@@ -205,7 +205,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           {children}
         </main>
 
-        <footer className="border-t border-border bg-background px-4 py-4 text-center text-xs text-muted-foreground sm:px-6">
+        <footer className="border-t border-border bg-background px-4 py-4 text-center text-md text-muted-foreground sm:px-6">
           অ্যাডমিন ড্যাশবোর্ড · অর্ডার ও পণ্য ব্যবস্থাপনা
         </footer>
       </div>

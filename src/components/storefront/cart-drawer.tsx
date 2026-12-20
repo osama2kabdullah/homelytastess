@@ -143,7 +143,7 @@ export function CartDrawer() {
                       </button>
                     </div>
 
-                    <p className="text-xs text-muted-foreground tabular-nums">
+                    <p className="text-md text-muted-foreground tabular-nums">
                       {formatBDT(item.price)} / {item.unit}
                     </p>
 
@@ -159,7 +159,7 @@ export function CartDrawer() {
                         >
                           <Minus className="h-3 w-3" aria-hidden="true" />
                         </button>
-                        <span className="min-w-6 text-center text-xs font-bold tabular-nums">
+                        <span className="min-w-6 text-center text-md font-bold tabular-nums">
                           {toBanglaDigits(item.quantity)}
                         </span>
                         <button
@@ -211,7 +211,7 @@ export function CartDrawer() {
                 render={<Link href="/cart" onClick={closeDrawer} />}
                 variant="outline"
                 size="sm"
-                className="h-9 w-full rounded-[8px] text-xs font-medium"
+                className="h-9 w-full rounded-[8px] text-md font-medium"
               >
                 View bag
               </Button>

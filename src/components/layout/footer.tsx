@@ -49,7 +49,7 @@ export function Footer() {
                 <p className="text-lg font-bold leading-tight text-foreground">
                   ঘরোয়া স্বাদ
                 </p>
-                <p className="mt-1 max-w-sm text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                <p className="mt-1 max-w-sm text-md leading-relaxed text-muted-foreground sm:text-sm">
                   রাজশাহী থেকে সরাসরি নিজের তদারকিতে তৈরি খাঁটি গুড় ও ঘরোয়া
                   খাবার।
                 </p>
@@ -80,7 +80,7 @@ export function Footer() {
               Information
             </h2>
 
-            <div className="space-y-1.5 text-xs text-muted-foreground sm:text-sm">
+            <div className="space-y-1.5 text-md text-muted-foreground sm:text-sm">
               <p className="flex items-center gap-2">
                 <MapPin
                   className="h-4 w-4 shrink-0 text-foreground"
@@ -148,7 +148,7 @@ export function Footer() {
 
         <Separator className="mt-8 sm:mt-10" />
 
-        <div className="flex flex-col items-center justify-center gap-3 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
+        <div className="flex flex-col items-center justify-center gap-3 pt-6 text-md text-muted-foreground sm:flex-row sm:items-center">
           <p className="tabular-nums text-center">© ২০২৬ ঘরোয়া স্বাদ। সর্বস্বত্ব সংরক্ষিত।</p>
 
           {/* <p>

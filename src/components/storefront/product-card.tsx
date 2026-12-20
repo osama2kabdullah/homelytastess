@@ -69,7 +69,7 @@ export function ProductCard({ product }: ProductCardProps) {
                 type="button"
                 disabled={!product.inStock}
                 onClick={handleQuickAdd}
-                className="h-8 flex-1 items-center gap-1.5 rounded-[8px] px-2.5 text-[11.5px] font-medium sm:px-3 sm:text-xs"
+                className="h-8 flex-1 items-center gap-1.5 rounded-[8px] px-2.5 text-[11.5px] font-medium sm:px-3 sm:text-md"
               >
                 {justAdded ? (
                   <>

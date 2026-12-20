@@ -14,7 +14,7 @@ export function SectionHeading({
   return (
     <div className="mb-6 max-w-2xl mx-auto md:mb-8">
       {eyebrow && (
-        <p className="mb-1.5 text-xs text-center font-semibold tracking-wide text-[#16A34A]">
+        <p className="mb-1.5 text-md text-center font-semibold tracking-wide text-[#16A34A]">
           {eyebrow}
         </p>
       )}

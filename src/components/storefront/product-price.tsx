@@ -41,12 +41,12 @@ export function ProductPrice({
         <span className="text-[17px] font-bold text-foreground md:text-lg">
           {formatBDT(price)}
         </span>
-        <span className="text-xs font-medium text-muted-foreground">
+        <span className="text-md font-medium text-muted-foreground">
           / {unit}
         </span>
 
         {originalPrice && originalPrice > price && (
-          <span className="ml-1 text-xs text-muted-foreground line-through">
+          <span className="ml-1 text-md text-muted-foreground line-through">
             {formatBDT(originalPrice)}
           </span>
         )}
@@ -57,7 +57,7 @@ export function ProductPrice({
           type="button"
           onClick={handleScrollToReviews}
           aria-label={`${toBanglaDigits(reviewCount)}টি রিভিউ দেখুন`}
-          className="inline-flex items-center gap-1 rounded-[6px] px-1.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex items-center gap-1 rounded-[6px] px-1.5 py-0.5 text-md font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="flex items-center gap-0.5 text-amber-500">
             {Array.from({ length: 5 }).map((_, i) => (

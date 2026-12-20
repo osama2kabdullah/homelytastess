@@ -67,7 +67,7 @@ export function StorefrontHero() {
 												className="object-cover"
 											/>
 										</div>
-										<span className="px-1 py-1.5 text-center text-[11px] font-medium leading-tight text-foreground sm:text-xs">
+										<span className="px-1 py-1.5 text-center text-[11px] font-medium leading-tight text-foreground sm:text-md">
 											{item.label}
 										</span>
 									</Link>

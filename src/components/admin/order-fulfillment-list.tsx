@@ -198,7 +198,7 @@ export function OrderFulfillmentList({
           <h1 className="text-lg font-bold text-foreground sm:text-2xl">
             অর্ডার ব্যবস্থাপনা
           </h1>
-          <p className="text-xs text-muted-foreground sm:text-sm">
+          <p className="text-md text-muted-foreground sm:text-sm">
             Total {toBanglaDigits(orders.length)}টি অর্ডার · নতুন{" "}
             {toBanglaDigits(counts.pending ?? 0)}টি
           </p>
@@ -231,7 +231,7 @@ export function OrderFulfillmentList({
               size="sm"
               variant={active ? "default" : "outline"}
               onClick={() => setStatusFilter(tab.value)}
-              className="h-9 shrink-0 rounded-[8px] px-3 text-xs font-medium"
+              className="h-9 shrink-0 rounded-[8px] px-3 text-md font-medium"
             >
               <span>{tab.label}</span>
               <span className="ml-1.5 tabular-nums opacity-80">
@@ -264,14 +264,14 @@ export function OrderFulfillmentList({
                       </span>
                       <Badge
                         variant="outline"
-                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold sm:text-xs ${meta.badgeClass}`}
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold sm:text-md ${meta.badgeClass}`}
                       >
                         {meta.label}
                       </Badge>
                     </div>
 
                     <div className="flex items-center gap-2.5 text-right">
-                      <span className="text-[11px] text-muted-foreground sm:text-xs">
+                      <span className="text-[11px] text-muted-foreground sm:text-md">
                         {formatOrderDate(order.createdAt)}
                       </span>
                       <span className="text-sm font-bold tabular-nums text-foreground sm:text-base">
@@ -283,14 +283,14 @@ export function OrderFulfillmentList({
                   {/* Middle Grid: Customer Details + Ordered Items */}
                   <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-5">
                     {/* Customer Info */}
-                    <div className="space-y-1.5 text-xs sm:text-sm lg:col-span-6">
+                    <div className="space-y-1.5 text-md sm:text-sm lg:col-span-6">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-sm font-bold text-foreground sm:text-base">
                           {order.customerName}
                         </p>
                         <a
                           href={`tel:${order.phone}`}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-border bg-muted/50 px-2.5 text-xs font-semibold tabular-nums text-foreground hover:bg-muted"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-[6px] border border-border bg-muted/50 px-2.5 text-md font-semibold tabular-nums text-foreground hover:bg-muted"
                         >
                           <Phone className="h-3.5 w-3.5 text-emerald-600" />
                           <span>{order.phone}</span>
@@ -305,14 +305,14 @@ export function OrderFulfillmentList({
                       </p>
 
                       {order.customerNote && (
-                        <p className="rounded-[6px] bg-amber-500/10 px-2.5 py-1.5 text-xs font-medium text-amber-900">
+                        <p className="rounded-[6px] bg-amber-500/10 px-2.5 py-1.5 text-md font-medium text-amber-900">
                           ক্রেতার নোট: {order.customerNote}
                         </p>
                       )}
                     </div>
 
                     {/* Items Breakdown */}
-                    <div className="rounded-[8px] border border-border bg-muted/25 p-2.5 text-xs sm:p-3 sm:text-sm lg:col-span-6">
+                    <div className="rounded-[8px] border border-border bg-muted/25 p-2.5 text-md sm:p-3 sm:text-sm lg:col-span-6">
                       <ul className="space-y-1.5">
                         {order.items.map((item) => (
                           <li
@@ -331,7 +331,7 @@ export function OrderFulfillmentList({
                           </li>
                         ))}
                       </ul>
-                      <div className="mt-2 flex items-center justify-between border-t border-border/80 pt-1.5 text-[11px] text-muted-foreground sm:text-xs">
+                      <div className="mt-2 flex items-center justify-between border-t border-border/80 pt-1.5 text-[11px] text-muted-foreground sm:text-md">
                         <span>
                           ডেলিভারি: {formatBDT(order.deliveryCharge)} · COD
                         </span>
@@ -359,7 +359,7 @@ export function OrderFulfillmentList({
                           }))
                         }
                         placeholder="কুরিয়ার কনসাইনমেন্ট ID বা কল নোট লিখুন..."
-                        className="h-9 rounded-[8px] pl-8 text-xs sm:text-sm"
+                        className="h-9 rounded-[8px] pl-8 text-md sm:text-sm"
                       />
                     </div>
                     <Button
@@ -368,7 +368,7 @@ export function OrderFulfillmentList({
                       size="sm"
                       disabled={isPending}
                       onClick={() => handleSaveNote(order.id)}
-                      className="h-9 rounded-[8px] px-3 text-xs font-medium"
+                      className="h-9 rounded-[8px] px-3 text-md font-medium"
                     >
                       নোট সেভ
                     </Button>
@@ -385,7 +385,7 @@ export function OrderFulfillmentList({
                           onClick={() =>
                             handleStatusChange(order.id, meta.nextStatus!)
                           }
-                          className="h-9 gap-1.5 rounded-[8px] px-3 text-xs font-semibold"
+                          className="h-9 gap-1.5 rounded-[8px] px-3 text-md font-semibold"
                         >
                           {meta.nextStatus === "shipped" ? (
                             <Truck className="h-3.5 w-3.5" />
@@ -408,7 +408,7 @@ export function OrderFulfillmentList({
                             e.target.value as OrderStatus
                           )
                         }
-                        className="h-9 rounded-[8px] border border-input bg-background px-2.5 text-xs font-medium"
+                        className="h-9 rounded-[8px] border border-input bg-background px-2.5 text-md font-medium"
                       >
                         <option value="pending">নতুন অর্ডার</option>
                         <option value="confirmed">কনফার্মড</option>
@@ -423,7 +423,7 @@ export function OrderFulfillmentList({
                         variant="outline"
                         size="sm"
                         onClick={() => handleCopyCourierText(order)}
-                        className="h-9 gap-1.5 rounded-[8px] px-2.5 text-xs font-medium"
+                        className="h-9 gap-1.5 rounded-[8px] px-2.5 text-md font-medium"
                       >
                         <Copy className="h-3.5 w-3.5" />
                         <span>
@@ -439,7 +439,7 @@ export function OrderFulfillmentList({
                         variant="ghost"
                         size="sm"
                         onClick={() => setConfirmDeleteId(order.id)}
-                        className="h-9 px-2.5 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
+                        className="h-9 px-2.5 text-md text-destructive hover:bg-destructive/10 hover:text-destructive"
                       >
                         <Trash2 className="mr-1 h-3.5 w-3.5" />
                         <span>ডিলিট</span>
@@ -452,7 +452,7 @@ export function OrderFulfillmentList({
                           size="sm"
                           disabled={isPending}
                           onClick={() => handleDelete(order.id)}
-                          className="h-8 rounded-[6px] px-2.5 text-xs"
+                          className="h-8 rounded-[6px] px-2.5 text-md"
                         >
                           নিশ্চিত
                         </Button>
@@ -461,7 +461,7 @@ export function OrderFulfillmentList({
                           variant="outline"
                           size="sm"
                           onClick={() => setConfirmDeleteId(null)}
-                          className="h-8 rounded-[6px] px-2.5 text-xs"
+                          className="h-8 rounded-[6px] px-2.5 text-md"
                         >
                           বাতিল
                         </Button>

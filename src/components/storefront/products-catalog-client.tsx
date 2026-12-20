@@ -117,7 +117,7 @@ export function ProductsCatalogClient({
                 variant={isActive ? "default" : "outline"}
                 size="sm"
                 onClick={() => handleSelectCategory(cat.value)}
-                className="h-9 rounded-[8px] px-3.5 text-xs font-medium sm:text-sm"
+                className="h-9 rounded-[8px] px-3.5 text-md font-medium sm:text-sm"
               >
                 {cat.label}
               </Button>
@@ -125,7 +125,7 @@ export function ProductsCatalogClient({
           })}
         </div>
 
-        <p className="text-xs text-muted-foreground tabular-nums sm:text-sm">
+        <p className="text-md text-muted-foreground tabular-nums sm:text-sm">
           {filteredProducts.length} Products
         </p>
       </div>
@@ -151,7 +151,7 @@ export function ProductsCatalogClient({
             size="sm"
             disabled={safePage <= 1}
             onClick={() => handlePageChange(safePage - 1)}
-            className="h-9 rounded-[8px] px-3 text-xs sm:text-sm"
+            className="h-9 rounded-[8px] px-3 text-md sm:text-sm"
           >
             <ChevronLeft className="mr-1 h-4 w-4" aria-hidden="true" />
             <span>Previous</span>
@@ -168,7 +168,7 @@ export function ProductsCatalogClient({
                   size="sm"
                   aria-current={isCurrent ? "page" : undefined}
                   onClick={() => handlePageChange(page)}
-                  className="h-9 min-w-9 rounded-[8px] px-2.5 text-xs font-medium tabular-nums sm:text-sm"
+                  className="h-9 min-w-9 rounded-[8px] px-2.5 text-md font-medium tabular-nums sm:text-sm"
                 >
                   {page}
                 </Button>
@@ -182,7 +182,7 @@ export function ProductsCatalogClient({
             size="sm"
             disabled={safePage >= totalPages}
             onClick={() => handlePageChange(safePage + 1)}
-            className="h-9 rounded-[8px] px-3 text-xs sm:text-sm"
+            className="h-9 rounded-[8px] px-3 text-md sm:text-sm"
           >
             <span>Next</span>
             <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
