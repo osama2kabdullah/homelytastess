@@ -8,6 +8,7 @@ import { Header } from "@/components/layout/header";
 import NextTopLoader from "nextjs-toploader";
 import { CartDrawer } from "@/components/storefront/cart-drawer";
 import { CartProvider } from "@/context/cart-context";
+import { Analytics } from '@vercel/analytics/next';
 
 const hindSiliguri = Noto_Sans_Bengali({
   subsets: ["bengali", "latin"],
@@ -40,6 +41,7 @@ export function StorefrontChrome({ children }: { children: React.ReactNode }) {
         <Footer />
         <CartDrawer />
       </CartProvider>
+      <Analytics />
     </div>
   );
 }
